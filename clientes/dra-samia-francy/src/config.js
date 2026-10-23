@@ -10,9 +10,8 @@ export const clinic = {
   instagram: 'drasamiafrancy',
 
   // WhatsApp com DDI + DDD + número, só dígitos (ex.: 5538999999999).
-  // O número no Instagram aparece cortado (5538999401...). Complete-o aqui.
   // Enquanto estiver incompleto, os botões abrem o Direct do Instagram.
-  whatsapp: '5538999401',
+  whatsapp: '5538999401133',
 
   // Exigido pelo CFO em toda publicidade odontológica. Ex.: 'CRO-MG 00000'
   cro: '',

@@ -15,7 +15,7 @@ O conteúdo de `dist/` pode ser enviado para qualquer hospedagem estática (Host
 
 ## Antes de publicar — preencha em `src/config.js`
 
-- **`whatsapp`**: número completo, só dígitos (ex.: `5538999999999`). Enquanto estiver incompleto, os botões abrem o Direct do Instagram.
+- **`whatsapp`**: já configurado (+55 38 99940-1133). Para trocar, use só dígitos com DDI e DDD.
 - **`cro`**: número de inscrição (ex.: `CRO-MG 00000`). O Código de Ética Odontológica exige o CRO na publicidade.
 
 ## Estrutura
