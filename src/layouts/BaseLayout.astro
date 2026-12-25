@@ -55,7 +55,7 @@ const organization = {
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
     <script is:inline>
-      // Antes da primeira pintura: tema salvo ou do sistema, e preferência de movimento.
+      // Antes da primeira pintura: tema salvo ou do sistema, e movimento ligado, salvo escolha contrária.
       (() => {
         const root = document.documentElement;
         let theme = null;
@@ -70,8 +70,7 @@ const organization = {
           theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
         root.dataset.theme = theme;
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (motion ? motion === 'on' : !reduced) root.classList.add('motion');
+        if (motion !== 'off') root.classList.add('motion');
       })();
     </script>
   </head>

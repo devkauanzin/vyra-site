@@ -6,7 +6,7 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-/** A classe é definida no <head>, antes da primeira pintura, conforme a preferência da pessoa. */
+/** A classe é definida no <head>, antes da primeira pintura. Só falta se a pessoa desligou o movimento. */
 export const motionEnabled = document.documentElement.classList.contains('motion');
 
 /** Mouse ou trackpad: libera os efeitos que seguem o cursor. */

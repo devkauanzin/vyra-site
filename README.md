@@ -54,9 +54,8 @@ Telefone, mensagem do WhatsApp, link do VYRA Studio, título e descrição ficam
 
 ## Movimento
 
-As animações seguem a preferência do sistema. Com "reduzir movimento" ligado, o site abre na
-versão estática e oferece o botão **Ativar movimento**. A escolha fica salva no navegador e pode
-ser trocada no rodapé.
+As animações vêm ligadas para todos. Quem preferir pode desligar em **Reduzir movimento**, no
+rodapé, e a escolha fica salva no navegador.
 
 ## Publicação
 
