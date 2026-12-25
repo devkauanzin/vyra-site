@@ -10,7 +10,7 @@ export const site = {
     'Criamos sites, landing pages e sistemas personalizados para empresas que querem crescer através da tecnologia.',
   whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
   whatsappLabel: '+55 38 99952-8961',
-  studioUrl: import.meta.env.PUBLIC_VYRA_STUDIO_URL || undefined,
+  studioUrl: 'https://vyra-studio.stayai.space',
 } as const;
 
 export const navigation = [

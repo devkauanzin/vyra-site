@@ -28,15 +28,25 @@ const year = new Date().getFullYear();
         {site.whatsappLabel}
       </a>
     </div>
-    <p class="rights">
-      © <span data-year>{year}</span> VYRA Agência. Todos os direitos reservados.
-    </p>
+    <div class="rights">
+      <p>
+        © <span data-year>{year}</span> VYRA Agência
+      </p>
+      <p>VYRA DIGITAL EXPERIENCE STUDIO</p>
+      <button type="button" data-motion-toggle>
+        Ativar movimento
+      </button>
+    </div>
   </div>
+  <p class="giant stretch" data-giant aria-hidden="true">
+    VYRA
+  </p>
 </footer>
 
 <style>
   .footer {
-    padding: clamp(56px, 7vw, 96px) 0 calc(32px + env(safe-area-inset-bottom));
+    padding: clamp(56px, 7vw, 96px) 0 env(safe-area-inset-bottom);
+    overflow: clip;
   }
 
   .top {
@@ -96,14 +106,38 @@ const year = new Date().getFullYear();
     display: block;
   }
 
+  button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  button:hover,
   a:hover {
     text-decoration: underline;
     text-underline-offset: 0.3em;
   }
 
+  .giant {
+    margin: clamp(24px, 4vw, 56px) 0 -0.1em;
+    font-size: 31vw;
+    font-weight: 760;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   .rights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    align-items: center;
+    justify-content: space-between;
     margin-top: clamp(48px, 7vw, 96px);
-    padding-top: 24px;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
     font-size: 0.9375rem;
   }
@@ -128,14 +162,29 @@ const year = new Date().getFullYear();
       text-align: left;
     }
 
-    /* Espaço para o botão flutuante não cobrir os direitos autorais. */
     .rights {
-      padding-right: 72px;
+      display: grid;
+      justify-items: start;
     }
   }
 </style>
 
 <script>
+  import { gsap, motionEnabled } from '@/lib/motion';
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // O nome se alarga até tocar as bordas quando a página termina.
+  if (motionEnabled) {
+    gsap.fromTo(
+      '[data-giant]',
+      { '--w': 75 },
+      {
+        '--w': 125,
+        ease: 'none',
+        scrollTrigger: { trigger: '[data-giant]', start: 'top bottom', end: 'max', scrub: 0.4 },
+      },
+    );
+  }
 </script>

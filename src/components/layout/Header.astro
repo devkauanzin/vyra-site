@@ -402,12 +402,10 @@ import { navigation, site } from '@/config/site';
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .header,
-    .header * {
-      transition-duration: 0.01s !important;
-      transition-delay: 0s !important;
-    }
+  :global(:root:not(.motion)) .header,
+  :global(:root:not(.motion)) .header * {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
   }
 </style>
 
@@ -457,16 +455,22 @@ import { navigation, site } from '@/config/site';
     });
   }
 
-  // Marca no menu a seção que está no meio da tela.
+  // Marca no menu a seção que está no meio da tela. Quando duas se sobrepõem, vale a de cima.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const active = new Set<Element>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        }
+        if (entry.isIntersecting) active.add(entry.target);
+        else active.delete(entry.target);
+      }
+      const current = links.findLast((link) =>
+        [...active].some((section) => link.hash === `#${section.id}`),
+      );
+      if (!current) return;
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       }
     },
     { rootMargin: '-50% 0px -50% 0px' },

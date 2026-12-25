@@ -59,8 +59,10 @@ const organization = {
       (() => {
         const root = document.documentElement;
         let theme = null;
+        let motion = null;
         try {
           theme = localStorage.getItem('vyra-theme');
+          motion = localStorage.getItem('vyra-motion');
         } catch {
           // Navegação privada pode bloquear a leitura.
         }
@@ -68,7 +70,8 @@ const organization = {
           theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
         root.dataset.theme = theme;
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (motion ? motion === 'on' : !reduced) root.classList.add('motion');
       })();
     </script>
   </head>
@@ -83,12 +86,13 @@ const organization = {
     <Footer />
     <WhatsAppFloat />
     <script>
-      import { initSmoothScroll, motionEnabled, revealHeading } from '@/lib/motion';
+      import { initMotionToggle, initSmoothScroll, revealAll } from '@/lib/motion';
       import { initTheme } from '@/lib/theme';
 
       initTheme();
       initSmoothScroll();
-      if (motionEnabled) document.querySelectorAll('[data-reveal]').forEach(revealHeading);
+      initMotionToggle();
+      revealAll();
     </script>
   </body>
 </html>

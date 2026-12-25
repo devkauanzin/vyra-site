@@ -1,182 +1,111 @@
 ---
-import { getImage } from 'astro:assets';
-import architecture from '@/assets/arquitetura.png';
 import Button from '@/components/ui/Button.astro';
-import Mark from '@/components/ui/Mark.astro';
 import { site } from '@/config/site';
 
-const widths = [900, 1440, 2172];
-const photo = await getImage({ src: architecture, widths, format: 'avif', quality: 62 });
-const fallback = await getImage({ src: architecture, width: 1440, format: 'webp', quality: 76 });
+const lines = ['Criamos', 'experiências', 'digitais'];
 ---
 
 {/*
-    Abertura contínua: o símbolo gira para a frente, abre as quatro peças e, entre elas,
-    um site cresce até ocupar a tela. Sem movimento, vira um hero seguido do site pronto.
+    Só tipografia: cada letra muda de largura e peso perto do cursor. Ao rolar, o ponto final
+    cresce até virar a tela seguinte, com o que a VYRA defende.
   */}
 <section class="opening" id="inicio" data-opening>
   <div class="stage" data-stage>
     <div class="hero" data-hide-whatsapp>
-      <div class="object" aria-hidden="true">
-        <Mark class="object-fallback" />
-        <canvas data-mark-canvas></canvas>
-      </div>
-
-      <div class="copy" data-hero-copy>
-        <h1 class="headline" data-intro data-headline>
-          <span class="before">Não criamos apenas sites.</span>
-          <span>Criamos experiências digitais.</span>
-        </h1>
-        <div class="row">
-          <p class="lead" data-intro data-intro-item>
-            Transformamos ideias em experiências digitais que posicionam marcas, conquistam clientes
-            e impulsionam negócios.
-          </p>
-          <div class="ctas" data-intro data-intro-item>
-            <Button href="#projetos">Conheça nossos projetos</Button>
-            <Button href={site.whatsapp} variant="outline">
-              Vamos conversar
-            </Button>
-          </div>
+      <h1 class="headline" data-intro>
+        <span class="sr-only">Não criamos apenas sites. Criamos experiências digitais.</span>
+        <span class="before" data-before aria-hidden="true">
+          Não criamos apenas sites.
+        </span>
+        {lines.map((line, index) => (
+          <span class="line" data-line aria-hidden="true">
+            {[...line].map((letter) => (
+              <span class="letter" data-letter>
+                {letter}
+              </span>
+            ))}
+            {index === lines.length - 1 && <i class="dot" data-dot />}
+          </span>
+        ))}
+      </h1>
+      <div class="foot" data-foot data-intro>
+        <p>Sites, landing pages e sistemas sob medida.</p>
+        <div class="ctas">
+          <Button href="#projetos">Ver projetos</Button>
+          <Button href={site.whatsapp} variant="outline">
+            Vamos conversar
+          </Button>
         </div>
+        <button class="enable" type="button" data-motion-toggle>
+          Ativar movimento
+        </button>
       </div>
-      <p class="signature" data-intro data-signature>
-        VYRA DIGITAL EXPERIENCE STUDIO
-      </p>
     </div>
 
-    <div class="scene">
-      <div class="window" data-window>
-        <div class="chrome" data-chrome aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <span>suamarca.com.br</span>
-        </div>
-        <picture class="photo" data-photo>
-          <source type="image/avif" srcset={photo.srcSet.attribute} sizes="max(100vw, 300svh)" />
-          <img
-            src={fallback.src}
-            alt="Fachada de um edifício de concreto contra o céu, em preto e branco"
-            width="2172"
-            height="724"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        <div class="wire" data-wire aria-hidden="true">
-          <svg preserveAspectRatio="none" viewBox="0 0 100 100">
-            <path d="M0 0 100 100M100 0 0 100"></path>
-          </svg>
-        </div>
-        <div class="site">
-          <div class="site-nav" aria-hidden="true">
-            <b class="block" data-block>
-              Sua marca
-            </b>
-            <span>
-              <i class="block" data-block>
-                Sobre
-              </i>
-              <i class="block" data-block>
-                Serviços
-              </i>
-              <i class="block" data-block>
-                Contato
-              </i>
-            </span>
-          </div>
-          <h2 class="site-title">
-            <span class="block" data-block>
-              Sua marca,
-            </span>
-            <span class="block" data-block>
-              em tela cheia.
-            </span>
-          </h2>
-        </div>
-      </div>
-      <div class="captions" aria-hidden="true">
-        <p data-caption>Primeiro, a estrutura.</p>
-        <p data-caption>Depois, a forma.</p>
-        <p data-caption>Por fim, a experiência.</p>
-      </div>
+    <div class="field" data-field-next>
+      <p class="claim stretch" data-claim>
+        Bonito não basta.
+      </p>
+      <p class="claim stretch" data-claim>
+        Precisa vender.
+      </p>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     min-height: 100svh;
-    padding: 110px var(--gutter) clamp(26px, 4vh, 44px);
-    overflow: hidden;
-  }
-
-  .object,
-  .object canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Sem WebGL, o símbolo plano ocupa o mesmo lugar. */
-  .object :global(.object-fallback) {
-    position: absolute;
-    top: 36%;
-    left: 50%;
-    height: 58%;
-    color: var(--surface);
-    transform: translate(-50%, -50%);
-  }
-
-  .object.live :global(.object-fallback) {
-    display: none;
-  }
-
-  .copy {
-    position: relative;
+    padding: 96px var(--gutter) 32px;
     text-align: center;
   }
 
   .headline {
-    font-size: clamp(2.75rem, min(8.6vw, 13.4svh), 9rem);
-    font-stretch: 108%;
-    font-weight: 570;
-    line-height: 0.94;
-    letter-spacing: -0.05em;
+    font-size: min(12.4vw, 20.5svh);
+    font-stretch: 100%;
+    font-weight: 620;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
   }
 
-  .headline > span {
+  .before {
     display: block;
-    max-width: 11.5em;
-    margin-inline: auto;
-  }
-
-  .headline .before {
-    max-width: none;
-    margin-bottom: 0.28em;
+    margin-bottom: 1.1em;
     color: var(--muted);
-    font-size: 0.42em;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.25rem, 2.3vw, 2.25rem);
+    font-stretch: 108%;
+    font-weight: 540;
     line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
-  .row {
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .letter {
+    display: inline-block;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .foot {
     display: grid;
     justify-items: center;
-    gap: clamp(22px, 3.2vh, 32px);
-    margin-top: clamp(22px, 3.4vh, 40px);
-  }
-
-  .row .lead {
-    max-width: 37em;
-    color: var(--text);
-    text-wrap: balance;
+    gap: clamp(20px, 3svh, 30px);
+    margin-top: clamp(28px, 5.4svh, 56px);
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
   }
 
   .ctas {
@@ -186,163 +115,50 @@ const fallback = await getImage({ src: architecture, width: 1440, format: 'webp'
     gap: 12px;
   }
 
-  .signature {
-    position: relative;
-    margin-top: clamp(22px, 4vh, 44px);
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.8125rem;
-    font-stretch: 116%;
-    font-weight: 520;
-    letter-spacing: 0.04em;
+  /* Só aparece para quem está com as animações desligadas no sistema. */
+  .enable {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 1rem;
+    font-weight: 560;
+    cursor: pointer;
   }
 
-  /* ---------- Janela ---------- */
-  .scene {
-    padding: 0 var(--gutter);
-  }
-
-  .window {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    border-radius: 20px;
-    background: #d4d4d6;
-    color: #000;
-    container-type: inline-size;
-  }
-
-  .chrome {
-    position: absolute;
-    z-index: 3;
-    inset: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 0.6cqw;
-    height: 4.4cqw;
-    padding: 0 1.8cqw;
-    background: #f4f4f5;
-    color: #5c5c61;
-    font-size: 1.5cqw;
-  }
-
-  .chrome i {
-    width: 1.1cqw;
-    height: 1.1cqw;
-    border-radius: 50%;
-    background: #c4c4c8;
-  }
-
-  .chrome span {
-    margin: 0 auto;
-    padding-right: 4cqw;
-  }
-
-  .photo,
-  .wire,
-  .photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .photo img {
-    object-fit: cover;
-    object-position: 36% 50%;
-  }
-
-  .wire {
-    opacity: 0;
-    background: #e9e9eb;
-  }
-
-  .wire svg {
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: #c9c9cd;
-  }
-
-  .wire path {
-    vector-effect: non-scaling-stroke;
-  }
-
-  .site {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 7.4cqw 5cqw 4.4cqw;
-  }
-
-  .site-nav,
-  .site-nav > span {
-    display: flex;
-    gap: 2.6cqw;
-  }
-
-  .site-nav {
-    gap: 5cqw;
-  }
-
-  .site-nav {
-    font-size: max(1.5cqw, 11px);
-    line-height: 1.3;
-  }
-
-  .site-nav i {
-    font-style: normal;
-  }
-
-  .site-title {
-    font-size: 9cqw;
-    font-stretch: 108%;
-    font-weight: 570;
-    line-height: 1;
-    letter-spacing: -0.05em;
-  }
-
-  /* Cada bloco nasce como um retângulo cinza e revela o conteúdo final. */
-  .block {
-    position: relative;
-    width: fit-content;
-  }
-
-  .site-title .block {
-    display: block;
-    padding-bottom: 0.08em;
-  }
-
-  .site-title .block + .block {
-    margin-top: 0.02em;
-  }
-
-  .block::after {
-    content: '';
-    position: absolute;
-    inset: 6% -0.06em 6% 0;
-    border-radius: 0.14em;
-    background: #aeaeb3;
-    transform: scaleX(var(--cover, 0));
-    transform-origin: right;
-  }
-
-  .captions {
+  :global(.motion) .enable {
     display: none;
   }
 
-  /* ---------- Com movimento: tudo acontece no mesmo palco ---------- */
+  /* ---------- A tela que nasce do ponto ---------- */
+  .field {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    min-height: 80svh;
+    background: var(--text);
+    color: var(--bg);
+    text-align: center;
+  }
+
+  .claim {
+    font-size: min(10.4vw, 24svh);
+    font-weight: 640;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
   :global(.motion) .opening {
-    height: 520svh;
+    height: 430svh;
   }
 
   :global(.motion) .stage {
     position: sticky;
     top: 0;
     height: 100svh;
-    overflow: hidden;
+    overflow: clip;
   }
 
   :global(.motion) .hero {
@@ -350,66 +166,34 @@ const fallback = await getImage({ src: architecture, width: 1440, format: 'webp'
     min-height: 0;
   }
 
-  :global(.motion) .scene {
+  :global(.motion) .field {
     position: absolute;
     inset: 0;
-    padding: 0;
-    pointer-events: none;
-  }
-
-  :global(.motion) .window {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
+    min-height: 0;
     visibility: hidden;
-    border-radius: calc(var(--radius, 0px) / var(--scale, 1));
-    will-change: transform;
   }
 
-  :global(.motion) .captions {
-    display: block;
-  }
-
-  .captions p {
-    position: absolute;
-    bottom: clamp(28px, 6vh, 64px);
-    left: var(--gutter);
-    font-size: clamp(1.5rem, 2.6vw, 2.5rem);
-    font-stretch: 108%;
-    font-weight: 560;
-    letter-spacing: -0.035em;
-    opacity: 0;
+  :global(.motion) .claim {
+    grid-area: 1 / 1;
   }
 
   @media (width < 900px) {
-    .hero {
-      padding-top: 84px;
-    }
-
     .headline {
-      font-size: clamp(2.5rem, min(13.4vw, 8.2svh), 6rem);
+      font-size: min(14.6vw, 13svh);
+      line-height: 0.92;
     }
 
-    .headline .before {
-      font-size: 0.5em;
-    }
-
-    .object :global(.object-fallback) {
-      top: 27%;
-      height: 38%;
-    }
-
-    .captions p {
-      right: var(--gutter);
-      text-align: center;
+    .claim {
+      font-size: 11vw;
     }
 
     :global(.motion) .opening {
-      height: 420svh;
+      height: 400svh;
     }
   }
 
   @media (width < 600px) {
+    .foot,
     .ctas {
       width: 100%;
     }
@@ -417,188 +201,176 @@ const fallback = await getImage({ src: architecture, width: 1440, format: 'webp'
     .ctas :global(.button) {
       flex: 1 1 100%;
     }
-
-    .signature {
-      margin-top: 20px;
-      font-size: 0.75rem;
-    }
-  }
-
-  /* Janela em pé (celular): as medidas internas acompanham o formato. */
-  @media (orientation: portrait) {
-    :global(.motion) .site {
-      justify-content: flex-start;
-      gap: 9cqw;
-      padding: 26cqw 7cqw;
-    }
-
-    :global(.motion) .photo img {
-      object-position: 53% 50%;
-    }
-
-    :global(.motion) .chrome {
-      height: 11cqw;
-      padding: 0 5cqw;
-      gap: 2cqw;
-      font-size: 4cqw;
-    }
-
-    :global(.motion) .site-nav {
-      font-size: 3.6cqw;
-    }
-
-    :global(.motion) .chrome i {
-      width: 2.6cqw;
-      height: 2.6cqw;
-    }
-
-    :global(.motion) .site-title {
-      font-size: 13.2cqw;
-    }
   }
 </style>
 
 <script>
-  import { createMarkScene, type MarkState } from '@/lib/mark-scene';
-  import { gsap, motionEnabled, SplitText } from '@/lib/motion';
+  import { finePointer, gsap, motionEnabled } from '@/lib/motion';
 
   const opening = document.querySelector<HTMLElement>('[data-opening]');
-  const canvas = opening?.querySelector<HTMLCanvasElement>('[data-mark-canvas]');
 
-  if (opening && canvas) {
-    // A posição final vem de três camadas somadas: rolagem, entrada e ponteiro.
-    const scroll = { travel: 0, open: 0 };
-    const intro = { turn: motionEnabled ? 1 : 0, exposure: motionEnabled ? 0 : 1 };
-    const pointer = { x: 0, y: 0 };
-    const state: MarkState = {
+  if (opening && motionEnabled) {
+    const $ = (selector: string) => opening.querySelector<HTMLElement>(selector) as HTMLElement;
+    const lines = gsap.utils.toArray<HTMLElement>('[data-line]', opening);
+    const claims = gsap.utils.toArray<HTMLElement>('[data-claim]', opening);
+    const field = $('[data-field-next]');
+    const dot = $('[data-dot]');
+
+    // ---------- Letras elásticas ----------
+    const letters = gsap.utils.toArray<HTMLElement>('[data-letter]', opening).map((element) => ({
+      element,
       x: 0,
       y: 0,
-      size: 1,
-      splitX: 0,
-      splitY: 0,
-      rotateX: 0,
-      rotateY: 0,
-      lightX: 0,
-      lightY: 0,
-      exposure: 1,
-    };
-    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+      now: 0,
+    }));
+    const pointer = { x: 0, y: 0, inside: false };
+    let sweep = -1;
+    let resting = false;
+    let onScreen = true;
 
-    const update = () => {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const mobile = width < 900;
-      const start = mobile
-        ? { x: 0, y: height * -0.25, size: Math.min(height * 0.175, width * 0.44) }
-        : { x: 0, y: height * -0.15, size: height * 0.3 };
-      const endSize = Math.min(width, height) * 0.2;
-      const travel = scroll.travel;
-      const still = 1 - travel;
-
-      state.x = mix(start.x, 0, travel);
-      state.y = mix(start.y, 0, travel);
-      state.size = mix(start.size, endSize, travel);
-      state.rotateY = still * (-0.5 + pointer.x * 0.22) + intro.turn * 1.5;
-      state.rotateX = still * (0.2 + pointer.y * 0.14) - intro.turn * 0.35;
-      state.lightX = mix(-0.35, 0, travel) + pointer.x * 0.9;
-      state.lightY = mix(0.1, 0.5, travel) - pointer.y * 0.8;
-      state.exposure = intro.exposure;
-
-      // As peças ficam sempre encostadas na borda da janela que cresce.
-      const gap = scroll.open > 0 ? 18 * Math.min(1, scroll.open * 12) : 0;
-      state.splitX = Math.max(0, (scroll.open * width) / 2 + gap - 0.163 * state.size);
-      state.splitY = Math.max(0, (scroll.open * height) / 2 + gap - 0.138 * state.size);
-      scene?.invalidate();
-    };
-
-    const scene = createMarkScene(canvas, state);
-    if (scene) canvas.parentElement?.classList.add('live');
-    new ResizeObserver(update).observe(canvas);
-    update();
-
-    if (motionEnabled) {
-      const $ = <T extends Element = HTMLElement>(selector: string) =>
-        opening.querySelector<T>(selector) as T;
-      const windowElement = $('[data-window]');
-      const captions = gsap.utils.toArray<HTMLElement>('[data-caption]', opening);
-      const blocks = gsap.utils.toArray<HTMLElement>('[data-block]', opening);
-
-      // ---------- Entrada ----------
-      document.fonts.ready.then(() => {
-        const split = SplitText.create('[data-headline] > span', {
-          type: 'words',
-          mask: 'words',
-          aria: 'none',
-        });
-        document.documentElement.classList.add('ready');
-        gsap
-          .timeline({ defaults: { ease: 'expo.out' }, onComplete: () => split.revert() })
-          .to(intro, { exposure: 1, duration: 1.6, ease: 'power2.out', onUpdate: update }, 0)
-          .to(intro, { turn: 0, duration: 2.6, onUpdate: update }, 0)
-          .from(split.words, { yPercent: 110, duration: 1.3, stagger: 0.07 }, 0.35)
-          .from('[data-intro-item]', { y: 28, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.95)
-          .from('[data-signature]', { autoAlpha: 0, duration: 1.2 }, 1.3);
-      });
-
-      // ---------- Rolagem ----------
-      const applyWindow = () => {
-        const scale = Math.max(scroll.open, 0.001);
-        windowElement.style.visibility = scroll.open > 0.002 ? 'visible' : 'hidden';
-        windowElement.style.transform = `scale(${scale})`;
-        windowElement.style.setProperty('--scale', String(scale));
-        windowElement.style.setProperty('--radius', `${Math.min(18, (1 - scale) * 90)}px`);
-        update();
-      };
-
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        onUpdate: applyWindow,
-        scrollTrigger: { trigger: opening, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
-      });
-
-      timeline
-        // O texto sai em profundidades diferentes enquanto o símbolo vem para o centro.
-        .to('[data-headline]', { y: () => -innerHeight * 0.42, duration: 18 }, 0)
-        .to('.row', { y: () => -innerHeight * 0.26, duration: 18 }, 0)
-        .to('[data-hero-copy]', { autoAlpha: 0, duration: 9 }, 5)
-        .to('[data-signature]', { opacity: 0, duration: 5 }, 0)
-        .to(scroll, { travel: 1, duration: 20, ease: 'power2.inOut' }, 0)
-        // As peças se abrem e a janela nasce no vão.
-        .to(scroll, { open: 0.5, duration: 18, ease: 'power2.inOut' }, 20)
-        .to(captions[0] ?? {}, { opacity: 1, duration: 3 }, 27)
-        // O rascunho vira site, bloco por bloco.
-        .to(captions[0] ?? {}, { opacity: 0, duration: 2 }, 42)
-        .to(captions[1] ?? {}, { opacity: 1, duration: 3 }, 44)
-        .fromTo(
-          blocks,
-          { '--cover': 1 },
-          { '--cover': 0, duration: 7, stagger: 1.4, ease: 'power2.inOut' },
-          42,
-        )
-        .fromTo(
-          '[data-wire]',
-          { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 100% 0%)', duration: 14, ease: 'power2.inOut' },
-          45,
-        )
-        .fromTo('[data-photo]', { scale: 1.25 }, { scale: 1, duration: 44, ease: 'power1.out' }, 45)
-        .to(captions[1] ?? {}, { opacity: 0, duration: 2 }, 60)
-        .to(captions[2] ?? {}, { opacity: 1, duration: 3 }, 62)
-        // E o site pronto ocupa a tela.
-        .to(scroll, { open: 1, duration: 22, ease: 'power2.inOut' }, 66)
-        .to(captions[2] ?? {}, { opacity: 0, duration: 3 }, 68)
-        .to('[data-chrome]', { yPercent: -100, duration: 5, ease: 'power2.in' }, 82)
-        .to({}, { duration: 10 }, 90);
-
-      // ---------- Ponteiro: a luz e o giro acompanham o cursor ----------
-      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const x = gsap.quickTo(pointer, 'x', { duration: 1.1, ease: 'power3', onUpdate: update });
-        const y = gsap.quickTo(pointer, 'y', { duration: 1.1, ease: 'power3', onUpdate: update });
-        opening.addEventListener('pointermove', (event) => {
-          x((event.clientX / innerWidth) * 2 - 1);
-          y((event.clientY / innerHeight) * 2 - 1);
-        });
+    // As posições são medidas uma vez, com as letras em repouso.
+    const measure = () => {
+      for (const letter of letters) {
+        const box = letter.element.getBoundingClientRect();
+        letter.x = box.left + box.width / 2;
+        letter.y = box.top + box.height / 2;
       }
+    };
+    const paint = () => {
+      if (!onScreen) return;
+      let moving = false;
+      const reach = Math.max(180, innerWidth * 0.2);
+      for (const letter of letters) {
+        let goal = 0;
+        if (pointer.inside) {
+          const distance = Math.hypot(letter.x - pointer.x, (letter.y - pointer.y) * 1.3);
+          goal = Math.max(0, 1 - distance / reach);
+        } else if (sweep >= 0) {
+          goal = Math.max(0, 1 - Math.abs(letter.x / innerWidth - sweep) / 0.2);
+        }
+        goal = goal * goal * (3 - 2 * goal);
+        const next = letter.now + (goal - letter.now) * 0.14;
+        if (Math.abs(goal - letter.now) < 0.002) continue;
+        moving = true;
+        letter.now = next;
+        letter.element.style.fontStretch = `${(100 + next * 25).toFixed(1)}%`;
+        letter.element.style.fontWeight = String(Math.round(620 + next * 280));
+      }
+      resting = !moving;
+    };
+    gsap.ticker.add(paint);
+
+    // Sem cursor por perto, uma onda passa pelas letras de tempos em tempos.
+    const wave = gsap.timeline({ repeat: -1, repeatDelay: 2.6, delay: 1.9, paused: true });
+    wave.fromTo(
+      { value: -0.3 },
+      { value: -0.3 },
+      {
+        value: 1.3,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        onUpdate() {
+          sweep = (this.targets()[0] as { value: number }).value;
+        },
+      },
+    );
+
+    if (finePointer) {
+      opening.addEventListener('pointermove', (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.inside = true;
+      });
+      opening.addEventListener('pointerleave', () => (pointer.inside = false));
     }
+
+    // ---------- O ponto vira a próxima tela ----------
+    const growth = { value: 0 };
+    const applyField = () => {
+      const open = growth.value;
+      field.style.visibility = open > 0 ? 'visible' : 'hidden';
+      onScreen = open < 0.5;
+      if (open <= 0) return;
+      const box = dot.getBoundingClientRect();
+      const stage = field.getBoundingClientRect();
+      const [width, height] = [field.clientWidth, field.clientHeight];
+      const x = box.left + box.width / 2 - stage.left;
+      const y = box.top + box.height / 2 - stage.top;
+      const full = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2;
+      const radius = box.width / 2 + (full - box.width / 2) * open;
+      field.style.clipPath = open >= 1 ? 'none' : `circle(${radius}px at ${x}px ${y}px)`;
+    };
+
+    document.fonts.ready.then(() => {
+      document.documentElement.classList.add('ready');
+      gsap.from('[data-letter], [data-dot]', {
+        yPercent: (index: number) => (index % 2 ? 130 : -130),
+        autoAlpha: 0,
+        duration: 1.4,
+        ease: 'expo.out',
+        stagger: { each: 0.03, from: 'center' },
+        onComplete: () => {
+          if (scrollY < 10 && resting) measure();
+          wave.play();
+        },
+      });
+      gsap.from('[data-before], [data-foot] > *', {
+        autoAlpha: 0,
+        y: 24,
+        duration: 1.1,
+        ease: 'expo.out',
+        stagger: 0.09,
+        delay: 0.6,
+        clearProps: 'all',
+      });
+      const homes = letters.map(({ element }) => {
+        const box = element.getBoundingClientRect();
+        return [box.left + box.width / 2, box.top + scrollY + box.height / 2] as const;
+      });
+      letters.forEach((letter, index) => {
+        [letter.x, letter.y] = homes[index] ?? [0, 0];
+      });
+    });
+    addEventListener('resize', () => {
+      if (scrollY < 10) measure();
+    });
+
+    const shift = (amount: number) => () => innerWidth * amount;
+    gsap
+      .timeline({
+        defaults: { ease: 'none' },
+        onUpdate: applyField,
+        scrollTrigger: {
+          trigger: opening,
+          start: 'top top',
+          // A última tela de altura é a cortina: a seção seguinte passa por cima.
+          end: () => `+=${opening.offsetHeight - innerHeight * 2}`,
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+        },
+      })
+      .to('[data-before]', { y: shift(-0.08), opacity: 0, duration: 10 }, 0)
+      .to('[data-foot]', { y: shift(0.08), autoAlpha: 0, duration: 10 }, 0)
+      .to(lines[0] ?? {}, { x: shift(-0.34), duration: 38 }, 0)
+      .to(lines[1] ?? {}, { x: shift(0.26), duration: 38 }, 0)
+      .to(lines[2] ?? {}, { x: shift(-0.16), scale: 1.25, duration: 38 }, 0)
+      .to(growth, { value: 1, duration: 30, ease: 'power3.in' }, 8)
+      // A primeira frase se alarga e atravessa a câmera; a segunda vem do fundo.
+      .fromTo(claims[0] ?? {}, { '--w': 75 }, { '--w': 118, duration: 30 }, 28)
+      .to(claims[0] ?? {}, { scale: 7, duration: 16, ease: 'power3.in' }, 58)
+      .to(claims[0] ?? {}, { autoAlpha: 0, duration: 5 }, 69)
+      .fromTo(
+        claims[1] ?? {},
+        { scale: 0.2, autoAlpha: 0 },
+        { scale: 1, autoAlpha: 1, duration: 16, ease: 'power2.out' },
+        69,
+      )
+      .fromTo(claims[1] ?? {}, { '--w': 75 }, { '--w': 125, duration: 30 }, 70);
+
+    gsap.to(claims[1] ?? {}, {
+      yPercent: -120,
+      ease: 'none',
+      scrollTrigger: { trigger: '#servicos', start: 'top bottom', end: 'top top', scrub: true },
+    });
   }
 </script>

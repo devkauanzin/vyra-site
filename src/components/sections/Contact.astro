@@ -14,10 +14,9 @@ import { site } from '@/config/site';
     <Mark class="p right" />
   </div>
   <div class="content">
-    <h2 class="display" data-reveal>
+    <h2 class="display" data-reveal="lines">
       Seu próximo grande projeto começa aqui.
     </h2>
-    <p class="lead">Vamos transformar sua ideia em uma experiência digital extraordinária.</p>
     <div class="action" data-action>
       <Button href={site.whatsapp}>
         <WhatsAppIcon /> Falar com a VYRA
@@ -32,9 +31,8 @@ import { site } from '@/config/site';
     display: grid;
     place-items: center;
     min-height: 100svh;
-    margin: var(--section) clamp(8px, 1.6vw, 24px) 0;
     padding: 230px var(--gutter);
-    border-radius: clamp(24px, 3vw, 44px);
+    border-radius: 0 0 clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px);
     overflow: hidden;
     text-align: center;
   }
@@ -47,11 +45,8 @@ import { site } from '@/config/site';
 
   .display {
     max-width: 9.5em;
-    font-size: clamp(2.6rem, 6.2vw, 6rem);
-  }
-
-  .lead {
-    margin-top: 28px;
+    font-size: clamp(2.6rem, 7vw, 7rem);
+    font-weight: 600;
   }
 
   .action {
@@ -141,7 +136,7 @@ import { site } from '@/config/site';
 </style>
 
 <script>
-  import { gsap, motionEnabled } from '@/lib/motion';
+  import { finePointer, gsap, motionEnabled } from '@/lib/motion';
 
   const contact = document.querySelector<HTMLElement>('[data-contact]');
 
@@ -151,14 +146,21 @@ import { site } from '@/config/site';
         defaults: { ease: 'power2.out' },
         scrollTrigger: { trigger: contact, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 },
       })
-      .from('.pieces .left', { xPercent: -70 }, 0)
-      .from('.pieces .right', { xPercent: 70 }, 0)
-      .from('.pieces .top', { yPercent: -50 }, 0)
-      .from('.pieces .bottom', { yPercent: 50 }, 0);
+      .from('.pieces .left', { xPercent: -110, rotation: -70 }, 0)
+      .from('.pieces .right', { xPercent: 110, rotation: 70 }, 0)
+      .from('.pieces .bottom', { yPercent: 70, rotation: -40 }, 0);
+
+    // A peça de cima espera a seção encostar no topo, para não aparecer cortada.
+    gsap.from('.pieces .top', {
+      yPercent: -80,
+      rotation: 40,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: contact, start: 'top 12%', end: 'top -8%', scrub: 0.6 },
+    });
 
     // Botão magnético, só com mouse.
     const action = contact.querySelector<HTMLElement>('[data-action]');
-    if (action && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (action && finePointer) {
       const x = gsap.quickTo(action, 'x', { duration: 0.6, ease: 'power3' });
       const y = gsap.quickTo(action, 'y', { duration: 0.6, ease: 'power3' });
       action.addEventListener('pointermove', (event) => {

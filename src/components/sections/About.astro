@@ -2,33 +2,33 @@
 import Mark from '@/components/ui/Mark.astro';
 
 const steps = [
-  { name: 'Entender', text: 'Conhecemos o negócio, o público e o que precisa mudar.' },
-  { name: 'Planejar', text: 'Transformamos essa conversa em estrutura, conteúdo e direção.' },
-  { name: 'Desenhar', text: 'Criamos a interface com a identidade da sua marca.' },
-  { name: 'Construir', text: 'Desenvolvemos, testamos em cada tela e colocamos no ar.' },
+  { name: 'Entender', text: 'Primeiro o negócio. Depois a tela.', piece: 'left' },
+  { name: 'Planejar', text: 'Cada página com um motivo.', piece: 'top' },
+  { name: 'Desenhar', text: 'A cara da sua marca. De mais ninguém.', piece: 'right' },
+  { name: 'Construir', text: 'Rápido em qualquer tela.', piece: 'bottom' },
 ];
 ---
 
+{/*
+    O símbolo se monta em tela cheia, uma peça por etapa. No fim, uma das peças cresce até
+    cobrir tudo e vira o fundo da seção de contato.
+  */}
 <section class="about" id="sobre">
   <div class="wrap">
-    <h2 class="display" data-reveal>
+    <h2 class="display" data-reveal="words">
       Somos movidos por boas ideias e tecnologia.
     </h2>
-    <p class="statement" data-statement>
-      A VYRA é uma agência que desenvolve soluções digitais sob medida: sites, landing pages e
-      sistemas. Não partimos de um modelo pronto. Partimos do que torna a sua empresa diferente e
-      construímos, com design e código, uma experiência que só poderia ser dela.
-    </p>
+  </div>
 
-    <div class="process" data-process>
-      <div class="mark-side" aria-hidden="true">
-        <Mark class="ghost" />
-        <Mark class="built" />
+  <div class="process" data-process>
+    <div class="stage">
+      <div class="symbol" data-symbol aria-hidden="true">
+        <Mark class="mark" />
       </div>
       <ol>
         {steps.map((step) => (
-          <li data-step-item>
-            <h3>{step.name}</h3>
+          <li data-step-item data-fits={step.piece}>
+            <h3 class="stretch">{step.name}</h3>
             <p>{step.text}</p>
           </li>
         ))}
@@ -39,163 +39,176 @@ const steps = [
 
 <style>
   .about {
+    position: relative;
     padding-top: var(--section);
   }
 
   .display {
-    max-width: 10.5em;
-  }
-
-  .statement {
-    max-width: 24em;
-    margin: clamp(48px, 7vw, 112px) 0 0 auto;
-    font-size: clamp(1.5rem, 3vw, 2.75rem);
-    font-weight: 480;
-    line-height: 1.24;
-    letter-spacing: -0.03em;
-    text-wrap: pretty;
+    max-width: 9.5em;
+    font-size: clamp(2.75rem, 8.4vw, 8.25rem);
+    font-weight: 600;
   }
 
   .process {
+    margin-top: clamp(32px, 4vw, 64px);
+  }
+
+  .stage {
     display: grid;
-    gap: 48px;
-    margin-top: clamp(72px, 11vw, 176px);
+    grid-template-columns: minmax(0, 0.6fr) 1fr;
+    gap: clamp(28px, 8vw, 128px);
+    align-items: center;
+    width: min(100% - var(--gutter) * 2, var(--wide));
+    margin-inline: auto;
+    padding-bottom: var(--section);
   }
 
-  .mark-side {
-    position: relative;
-    width: min(100%, 460px);
-  }
-
-  .mark-side :global(svg) {
+  .symbol :global(svg) {
     width: 100%;
     height: auto;
     overflow: visible;
   }
 
-  .mark-side :global(.ghost) {
-    color: var(--surface-2);
-  }
-
-  .mark-side :global(.built) {
-    position: absolute;
-    inset: 0;
+  ol {
+    display: grid;
+    gap: 40px;
   }
 
   h3 {
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
-    font-stretch: 108%;
-    font-weight: 560;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+    font-weight: 620;
     line-height: 1;
     letter-spacing: -0.045em;
   }
 
-  li p {
-    max-width: 24em;
-    margin-top: 0.9em;
-    color: var(--muted);
-    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
-    line-height: 1.45;
+  p {
+    margin-top: 0.7em;
+    font-size: clamp(1.0625rem, 1.6vw, 1.5rem);
+    line-height: 1.35;
   }
 
-  ol {
+  /* ---------- Com movimento ---------- */
+  :global(.motion) .process {
+    height: 480svh;
+  }
+
+  /* A mistura inverte o texto onde ele cruza o símbolo, nos dois temas. */
+  :global(.motion) .stage {
+    position: sticky;
+    top: 0;
+    display: block;
+    width: 100%;
+    height: 100svh;
+    padding: 0;
+    background: var(--bg);
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  :global(.motion) .symbol {
+    position: absolute;
+    inset: 0;
     display: grid;
-    gap: 56px;
+    place-items: center;
   }
 
-  @media (width >= 900px) {
-    .process {
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 8vw, 128px);
-    }
-
-    :global(.motion) .mark-side {
-      position: sticky;
-      top: calc(50svh - 240px);
-      align-self: start;
-    }
-
-    :global(.motion) ol {
-      gap: 0;
-    }
-
-    :global(.motion) li {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 62svh;
-    }
+  :global(.motion) .symbol :global(svg) {
+    width: auto;
+    height: min(82svh, 104vw);
   }
 
-  /* No celular o símbolo acompanha a leitura, pequeno, ao lado do texto. */
+  :global(.motion) ol {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  :global(.motion) li {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  :global(.motion) h3 {
+    font-size: min(14.5vw, 34svh);
+    font-weight: 660;
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+
+  :global(.motion) p {
+    margin-top: 0.9em;
+    font-weight: 520;
+  }
+
   @media (width < 900px) {
-    .process {
-      grid-template-columns: 72px 1fr;
-      gap: 28px;
+    :global(.motion) .process {
+      height: 440svh;
     }
 
-    :global(.motion) .mark-side {
-      position: sticky;
-      top: 45svh;
-      align-self: start;
-    }
-
-    :global(.motion) ol {
-      gap: 22svh;
-      padding: 6svh 0;
+    :global(.motion) h3 {
+      font-size: 15.5vw;
     }
   }
 </style>
 
 <script>
-  import { gsap, motionEnabled, SplitText } from '@/lib/motion';
+  import { gsap, motionEnabled } from '@/lib/motion';
 
-  if (motionEnabled) {
-    // O texto acende palavra por palavra, no ritmo da rolagem.
-    SplitText.create('[data-statement]', {
-      type: 'words',
-      aria: 'none',
-      autoSplit: true,
-      onSplit: (self) =>
-        gsap.fromTo(
-          self.words,
-          { opacity: 0.16 },
-          {
-            opacity: 1,
-            stagger: 0.1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '[data-statement]',
-              start: 'top 82%',
-              end: 'bottom 48%',
-              scrub: 0.4,
-            },
-          },
-        ),
+  const process = document.querySelector<HTMLElement>('[data-process]');
+
+  if (process && motionEnabled) {
+    const steps = gsap.utils.toArray<HTMLElement>('[data-step-item]', process);
+    const from: Record<string, { x?: number; y?: number; rotation: number }> = {
+      left: { x: -1100, rotation: -90 },
+      top: { y: -900, rotation: 50 },
+      right: { x: 1100, rotation: 90 },
+      bottom: { y: 900, rotation: -50 },
+    };
+
+    const timeline = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: process, start: 'top 65%', end: 'bottom 82%', scrub: 0.6 },
     });
 
-    // Cada etapa do processo encaixa uma peça do símbolo.
-    const pieces = [
-      { name: 'left', x: -190, y: 0 },
-      { name: 'top', x: 0, y: -190 },
-      { name: 'right', x: 190, y: 0 },
-      { name: 'bottom', x: 0, y: 190 },
-    ];
-    gsap.utils.toArray<HTMLElement>('[data-step-item]').forEach((step, index) => {
-      const piece = pieces[index];
-      if (!piece) return;
-      gsap.from(`.built [data-piece="${piece.name}"]`, {
-        x: piece.x,
-        y: piece.y,
-        opacity: 0,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: step, start: 'top 72%', end: 'top 34%', scrub: 0.5 },
-      });
-      gsap.from(step.children, {
-        opacity: 0.14,
-        ease: 'none',
-        scrollTrigger: { trigger: step, start: 'top 72%', end: 'top 40%', scrub: 0.5 },
-      });
+    steps.forEach((step, index) => {
+      const at = index * 20;
+      const piece = step.dataset['fits'] ?? '';
+      const title = step.querySelector('h3');
+      const text = step.querySelector('p');
+      timeline
+        .from(
+          `[data-symbol] [data-piece="${piece}"]`,
+          { ...from[piece], transformOrigin: '50% 50%', duration: 14, ease: 'power2.out' },
+          at,
+        )
+        // A palavra cai de cima já se alargando e sai espremida por baixo.
+        .fromTo(
+          title,
+          { yPercent: -160, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 6, ease: 'power3.out' },
+          at + 1,
+        )
+        .fromTo(title, { '--w': 75 }, { '--w': 122, duration: 18 }, at + 1)
+        .fromTo(text, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 5 }, at + 5)
+        .to(title, { yPercent: 160, autoAlpha: 0, duration: 4, ease: 'power2.in' }, at + 17)
+        .to(text, { autoAlpha: 0, duration: 2 }, at + 17);
     });
+
+    // O símbolo inteiro gira e uma peça engole a tela.
+    timeline
+      .to('[data-symbol]', { rotation: 90, duration: 82 }, 0)
+      .fromTo('[data-symbol]', { scale: 0.86 }, { scale: 1, duration: 80 }, 0)
+      .to(
+        '[data-symbol] svg',
+        { scale: 44, transformOrigin: '70% 50%', duration: 18, ease: 'power3.in' },
+        82,
+      )
+      .to({}, { duration: 2 });
   }
 </script>

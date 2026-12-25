@@ -1,0 +1,505 @@
+---
+import { Image } from 'astro:assets';
+import nexa from '@/assets/conceito-nexa.png';
+import verde from '@/assets/conceito-verde-real.png';
+import studioPhone from '@/assets/vyra-studio-celular.webp';
+import studioDesktop from '@/assets/vyra-studio-computador.webp';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+---
+
+{/* No desktop, a rolagem vira uma viagem lateral. No celular, os projetos descem em sequência. */}
+<section class="projects" id="projetos" data-projects>
+  <div class="stage" data-projects-stage>
+    <h2 class="word" data-word>
+      Projetos
+    </h2>
+    <ul class="track" data-track>
+      <li class="project photo" data-project>
+        <div class="frame" data-frame>
+          <Image
+            src={nexa}
+            alt="Notebook sobre uma rocha escura com o site da NEXA, em preto e branco"
+            widths={[640, 1100, 1536]}
+            sizes="(width < 900px) 100vw, 70vw"
+            format="avif"
+            quality={62}
+            data-photo
+          />
+        </div>
+        <div class="caption">
+          <h3>NEXA</h3>
+          <p>Site institucional. Projeto conceitual.</p>
+        </div>
+      </li>
+
+      <li class="project studio" data-project data-studio>
+        <div class="devices" data-devices>
+          <div class="laptop">
+            <div class="screen">
+              <Image
+                src={studioDesktop}
+                alt="Página do VYRA Studio no computador: Sua barbearia. Seu negócio. Sob controle."
+                widths={[800, 1200, 1600]}
+                sizes="(width < 900px) 90vw, 60vw"
+                format="avif"
+                quality={64}
+                data-studio-desktop
+              />
+            </div>
+            <div class="base"></div>
+          </div>
+          <div class="phone">
+            <Image
+              src={studioPhone}
+              alt="Página do VYRA Studio no celular"
+              widths={[360, 540, 780]}
+              sizes="(width < 900px) 30vw, 16vw"
+              format="avif"
+              quality={62}
+              data-studio-phone
+            />
+          </div>
+        </div>
+        <div class="caption">
+          <h3>VYRA Studio</h3>
+          <p>Sistema para barbearias, criado por nós.</p>
+          <Button href={site.studioUrl}>Abrir o sistema</Button>
+        </div>
+      </li>
+
+      <li class="project photo" data-project>
+        <div class="frame" data-frame>
+          <Image
+            src={verde}
+            alt="Notebook entre folhas com o site da VERDE REAL, em tons de verde"
+            widths={[640, 1100, 1672]}
+            sizes="(width < 900px) 100vw, 70vw"
+            format="avif"
+            quality={60}
+            data-photo
+          />
+        </div>
+        <div class="caption">
+          <h3>Verde Real</h3>
+          <p>Landing page. Projeto conceitual.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding-top: clamp(72px, 9vw, 140px);
+  }
+
+  .stage {
+    position: relative;
+    overflow: clip;
+  }
+
+  .word {
+    font-size: 21vw;
+    font-stretch: 118%;
+    font-weight: 680;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .track {
+    display: grid;
+    gap: clamp(72px, 9vw, 128px);
+    width: min(100% - var(--gutter) * 2, 1100px);
+    margin: clamp(40px, 6vw, 80px) auto 0;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 10;
+    border-radius: clamp(18px, 2vw, 30px);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  /* A cor pertence a cada marca: acende quando o projeto chega ao centro da tela. */
+  .frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(var(--gray, 0));
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: baseline;
+    margin-top: 22px;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .caption p {
+    color: var(--muted);
+  }
+
+  .studio .caption {
+    align-items: center;
+  }
+
+  .studio .caption :global(.button) {
+    margin-left: auto;
+  }
+
+  /* ---------- Aparelhos com a página real ---------- */
+  .devices {
+    position: relative;
+    padding: 0 8% 3%;
+  }
+
+  .screen {
+    aspect-ratio: 16 / 10;
+    border: clamp(5px, 0.8vw, 12px) solid #050505;
+    border-radius: clamp(10px, 1.4vw, 20px);
+    background: #0d0f12;
+    box-shadow: 0 0 0 1px #666;
+    overflow: hidden;
+  }
+
+  .screen :global(img),
+  .phone :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .base {
+    width: 116%;
+    height: clamp(8px, 1.3vw, 18px);
+    margin-left: -8%;
+    border-radius: 3px 3px 14px 14px / 3px 3px 100% 100%;
+    background: linear-gradient(#d9d9d9, #666 60%, #333);
+    box-shadow: 0 40px 70px -10px rgb(0 0 0 / 55%);
+  }
+
+  .phone {
+    position: absolute;
+    right: 0;
+    bottom: -2%;
+    width: 20%;
+    aspect-ratio: 9 / 18.6;
+    border: clamp(3px, 0.5vw, 8px) solid #050505;
+    border-radius: clamp(14px, 2.2vw, 34px);
+    background: #0d0f12;
+    box-shadow:
+      0 0 0 1px #666,
+      0 40px 70px -10px rgb(0 0 0 / 70%);
+    overflow: hidden;
+  }
+
+  @media (width >= 900px) {
+    :global(.motion) .projects {
+      height: 480svh;
+      padding-top: 0;
+    }
+
+    :global(.motion) .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+
+    :global(.motion) .word {
+      position: absolute;
+      top: 50%;
+      left: 4vw;
+      font-size: min(25vw, 52svh);
+      translate: 0 -50%;
+    }
+
+    :global(.motion) .track {
+      display: flex;
+      gap: 11vw;
+      align-items: center;
+      width: max-content;
+      height: 100%;
+      margin: 0;
+      padding: 72px 15vw 0 96vw;
+    }
+
+    :global(.motion) .project {
+      flex: none;
+    }
+
+    :global(.motion) .photo {
+      width: min(64vw, 104svh);
+    }
+
+    :global(.motion) .studio {
+      width: min(76vw, 116svh);
+    }
+
+    :global(.motion) .photo:last-child {
+      width: min(70vw, 112svh);
+    }
+
+    /* Sobra lateral para a imagem se mover dentro da moldura. */
+    :global(.motion) .frame :global(img) {
+      width: 122%;
+      max-width: none;
+    }
+  }
+
+  @media (width < 900px) {
+    .track {
+      width: 100%;
+    }
+
+    .caption,
+    .devices {
+      margin-inline: var(--gutter);
+    }
+
+    .frame {
+      margin-inline: 8px;
+      aspect-ratio: 4 / 4.4;
+    }
+
+    .frame :global(img) {
+      object-position: 64% 50%;
+    }
+
+    .caption {
+      display: grid;
+      gap: 6px;
+    }
+
+    .devices {
+      padding: 0 5% 8%;
+    }
+
+    .phone {
+      right: -2%;
+      bottom: -6%;
+      width: 27%;
+    }
+
+    .studio .caption {
+      margin-top: 48px;
+    }
+
+    .studio .caption :global(.button) {
+      margin: 14px 0 0;
+    }
+  }
+</style>
+
+<script>
+  import { finePointer, gsap, jumpTo, motionEnabled } from '@/lib/motion';
+
+  const section = document.querySelector<HTMLElement>('[data-projects]');
+
+  if (section && motionEnabled) {
+    const track = section.querySelector<HTMLElement>('[data-track]') as HTMLElement;
+    const items = gsap.utils.toArray<HTMLElement>('[data-project]', section);
+    const media = gsap.matchMedia();
+
+    // As telas do sistema rolam sozinhas dentro dos aparelhos.
+    const runScreens = (vars: ScrollTrigger.Vars) => {
+      for (const selector of ['[data-studio-desktop]', '[data-studio-phone]']) {
+        const image = section.querySelector<HTMLElement>(selector);
+        const frame = image?.parentElement;
+        if (!image || !frame) continue;
+        gsap.fromTo(
+          image,
+          { y: 0 },
+          {
+            y: () => frame.clientHeight - image.offsetHeight,
+            ease: 'power1.inOut',
+            scrollTrigger: { ...vars, invalidateOnRefresh: true },
+          },
+        );
+      }
+    };
+
+    media.add('(width >= 900px)', () => {
+      const travel = gsap.to(track, {
+        x: () => innerWidth - track.scrollWidth,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+        },
+      });
+      // A palavra anda mais devagar que os projetos e fica para trás deles.
+      gsap.fromTo(
+        '[data-word]',
+        { x: () => innerWidth * 0.36 },
+        {
+          x: () => -innerWidth * 1.35,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+
+      const across = { containerAnimation: travel, start: 'left right', end: 'right left' };
+      items.forEach((item) => {
+        const photo = item.querySelector('[data-photo]');
+        if (!photo) return;
+        gsap.fromTo(
+          photo,
+          { xPercent: -18 },
+          { xPercent: 0, ease: 'none', scrollTrigger: { trigger: item, ...across, scrub: true } },
+        );
+        gsap.fromTo(
+          photo,
+          { '--gray': 1 },
+          {
+            '--gray': 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: item,
+              containerAnimation: travel,
+              start: 'left 70%',
+              end: 'left 25%',
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          item.querySelector('[data-frame]'),
+          { clipPath: 'inset(16% 0% 16% 26% round 30px)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 30px)',
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              containerAnimation: travel,
+              start: 'left 100%',
+              end: 'left 40%',
+              scrub: true,
+            },
+          },
+        );
+      });
+      gsap.fromTo(
+        '[data-devices]',
+        { rotateY: -30, scale: 0.84, transformPerspective: 1800 },
+        {
+          rotateY: 0,
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '[data-studio]',
+            containerAnimation: travel,
+            start: 'left 100%',
+            end: 'left 30%',
+            scrub: true,
+          },
+        },
+      );
+      runScreens({
+        trigger: '[data-studio]',
+        containerAnimation: travel,
+        start: 'left 60%',
+        end: 'right 25%',
+        scrub: true,
+      });
+
+      // Quem navega pelo teclado é levado até o projeto em foco.
+      const follow = (event: FocusEvent) => {
+        const item = (event.target as Element).closest<HTMLElement>('[data-project]');
+        if (!item || !(event.target as Element).matches(':focus-visible')) return;
+        const distance = track.scrollWidth - innerWidth;
+        const goal = item.offsetLeft + item.offsetWidth / 2 - innerWidth / 2;
+        const top = section.getBoundingClientRect().top + scrollY;
+        jumpTo(top + ((section.offsetHeight - innerHeight) * goal) / distance);
+      };
+      section.addEventListener('focusin', follow);
+      return () => section.removeEventListener('focusin', follow);
+    });
+
+    media.add('(width < 900px)', () => {
+      gsap.fromTo(
+        '[data-word]',
+        { xPercent: 26 },
+        {
+          xPercent: -26,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '[data-word]',
+            start: 'top bottom',
+            end: 'top top',
+            scrub: 0.4,
+          },
+        },
+      );
+      items.forEach((item) => {
+        const photo = item.querySelector('[data-photo]');
+        if (!photo) return;
+        gsap.fromTo(
+          photo,
+          { scale: 1.35, '--gray': 1 },
+          {
+            scale: 1,
+            '--gray': 0,
+            ease: 'none',
+            scrollTrigger: { trigger: item, start: 'top bottom', end: 'top 12%', scrub: 0.4 },
+          },
+        );
+        gsap.fromTo(
+          item.querySelector('[data-frame]'),
+          { clipPath: 'inset(18% 16% 18% 16% round 28px)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 22px)',
+            ease: 'power1.out',
+            scrollTrigger: { trigger: item, start: 'top 95%', end: 'top 30%', scrub: 0.4 },
+          },
+        );
+      });
+      gsap.fromTo(
+        '[data-devices]',
+        { rotateX: 32, scale: 0.8, transformPerspective: 1100 },
+        {
+          rotateX: 0,
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '[data-studio]', start: 'top 95%', end: 'top 40%', scrub: 0.4 },
+        },
+      );
+      runScreens({ trigger: '[data-devices]', start: 'top 60%', end: 'bottom 10%', scrub: 0.4 });
+    });
+
+    // Os aparelhos inclinam de leve na direção do cursor.
+    const studio = section.querySelector<HTMLElement>('[data-studio]');
+    const phone = section.querySelector<HTMLElement>('.phone');
+    if (finePointer && studio && phone) {
+      const x = gsap.quickTo(phone, 'x', { duration: 0.9, ease: 'power3' });
+      const y = gsap.quickTo(phone, 'y', { duration: 0.9, ease: 'power3' });
+      studio.addEventListener('pointermove', (event) => {
+        x((event.clientX / innerWidth - 0.5) * 46);
+        y((event.clientY / innerHeight - 0.5) * 34);
+      });
+      studio.addEventListener('pointerleave', () => {
+        x(0);
+        y(0);
+      });
+    }
+  }
+</script>

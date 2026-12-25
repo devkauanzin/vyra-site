@@ -4,12 +4,12 @@
 :root[data-theme='light'] .inverse {
   color-scheme: dark;
   --bg: #000;
-  --surface: #161617;
-  --surface-2: #232325;
+  --surface: #111;
+  --surface-2: #242424;
   --text: #fff;
-  --muted: #a1a1a6;
+  --muted: #a3a3a3;
   --line: rgb(255 255 255 / 14%);
-  --glass: rgb(22 22 23 / 84%);
+  --glass: rgb(17 17 17 / 88%);
   --glass-line: rgb(255 255 255 / 12%);
   --solid: #fff;
   --on-solid: #000;
@@ -19,12 +19,12 @@
 :root:not([data-theme='light']) .inverse {
   color-scheme: light;
   --bg: #fff;
-  --surface: #f4f4f5;
-  --surface-2: #e6e6e8;
+  --surface: #f2f2f2;
+  --surface-2: #d9d9d9;
   --text: #000;
-  --muted: #5c5c61;
+  --muted: #666;
   --line: rgb(0 0 0 / 13%);
-  --glass: rgb(255 255 255 / 84%);
+  --glass: rgb(255 255 255 / 92%);
   --glass-line: rgb(0 0 0 / 9%);
   --solid: #000;
   --on-solid: #fff;
@@ -120,6 +120,11 @@ button {
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+/* Largura da letra controlada pela rolagem (eixo wdth da Mona Sans). */
+.stretch {
+  font-stretch: calc(var(--w, 108) * 1%);
 }
 
 /* Folga para a máscara de linhas não cortar letras como g e p. */

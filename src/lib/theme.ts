@@ -33,7 +33,7 @@ function switchFrom(origin: Element): void {
     // Navegação privada pode bloquear o armazenamento; o tema vale só nesta visita.
   }
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!root.classList.contains('motion')) {
     apply(next);
     return;
   }

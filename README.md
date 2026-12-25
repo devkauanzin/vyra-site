@@ -6,7 +6,7 @@ Site institucional da VYRA Agência: sites, landing pages e sistemas personaliza
 
 - **Astro** com saída 100% estática e **TypeScript** no modo mais rigoroso
 - **GSAP** (ScrollTrigger e SplitText) para animações ligadas à rolagem e **Lenis** para rolagem suave
-- **WebGL** sem biblioteca para o símbolo 3D
+- **Mona Sans Variable**: a largura e o peso das letras fazem parte das animações
 - **ESLint** (com regras de acessibilidade), **Prettier** e **GitHub Actions**
 
 ## Como rodar
@@ -35,9 +35,9 @@ src/
     ui/         Peças pequenas (símbolo, botão, ícone)
     layout/     Header, rodapé e WhatsApp flutuante
     sections/   Seções da página, na ordem em que aparecem
-    mockups/    Representações do VYRA Studio e sistema de exemplo
+    mockups/    Cenas dos serviços: landing page, site e sistema de exemplo
   config/       Contatos, títulos e navegação
-  lib/          Símbolo 3D, animação e tema
+  lib/          Animação e tema
   styles/       Cores dos dois temas e base
 public/         Favicon e imagem de compartilhamento
 ```
@@ -46,12 +46,17 @@ public/         Favicon e imagem de compartilhamento
 
 Copie `.env.example` para `.env`. Na hospedagem, cadastre as mesmas variáveis.
 
-| Variável                 | Para que serve                                              |
-| ------------------------ | ----------------------------------------------------------- |
-| `PUBLIC_SITE_URL`        | Domínio final. Gera canonical, sitemap e a imagem dos links |
-| `PUBLIC_VYRA_STUDIO_URL` | Endereço público do VYRA Studio, usado em Conheça o projeto |
+| Variável          | Para que serve                                              |
+| ----------------- | ----------------------------------------------------------- |
+| `PUBLIC_SITE_URL` | Domínio final. Gera canonical, sitemap e a imagem dos links |
 
-Telefone, mensagem do WhatsApp, título e descrição ficam em `src/config/site.ts`.
+Telefone, mensagem do WhatsApp, link do VYRA Studio, título e descrição ficam em `src/config/site.ts`.
+
+## Movimento
+
+As animações seguem a preferência do sistema. Com "reduzir movimento" ligado, o site abre na
+versão estática e oferece o botão **Ativar movimento**. A escolha fica salva no navegador e pode
+ser trocada no rodapé.
 
 ## Publicação
 

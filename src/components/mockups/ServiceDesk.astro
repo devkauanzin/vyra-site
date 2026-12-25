@@ -15,7 +15,7 @@ const done = orders.filter((o) => o.step === 2).reduce((sum, order) => sum + ord
 <div class="desk" data-desk data-total={total}>
   <div class="head">
     <p class="title">Pedidos de hoje</p>
-    <p class="total" aria-live="polite">
+    <p class="total">
       <strong data-desk-done>{money(done)}</strong> de {money(total)} concluídos
     </p>
     <div class="meter">
@@ -38,7 +38,7 @@ const done = orders.filter((o) => o.step === 2).reduce((sum, order) => sum + ord
       </li>
     ))}
   </ul>
-  <p class="hint">Exemplo funcional. Toque em uma etapa para mudar.</p>
+  <p class="hint">Funciona de verdade. Toque em uma etapa.</p>
 </div>
 
 <style>
@@ -191,6 +191,7 @@ const done = orders.filter((o) => o.step === 2).reduce((sum, order) => sum + ord
 </style>
 
 <script>
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
   const labels = ['Novo', 'Em andamento', 'Concluído'];
 
   document.querySelectorAll<HTMLElement>('[data-desk]').forEach((desk) => {
@@ -199,13 +200,11 @@ const done = orders.filter((o) => o.step === 2).reduce((sum, order) => sum + ord
     const bar = desk.querySelector<HTMLElement>('[data-desk-bar]');
     const total = Number(desk.dataset['total']);
 
-    desk.addEventListener('click', (event) => {
-      const order = (event.target as Element)
-        .closest('button')
-        ?.closest<HTMLElement>('[data-order]');
-      if (!order) return;
+    const start = orders.map((order) => Number(order.dataset['step']));
+    let touched = false;
 
-      const step = (Number(order.dataset['step']) + 1) % labels.length;
+    const setStep = (order: HTMLElement, step: number) => {
+      if (order.dataset['step'] === String(step)) return;
       order.dataset['step'] = String(step);
       const label = order.querySelector('[data-step-label]');
       if (label) label.textContent = labels[step] ?? '';
@@ -215,6 +214,26 @@ const done = orders.filter((o) => o.step === 2).reduce((sum, order) => sum + ord
         .reduce((value, item) => value + Number(item.dataset['value']), 0);
       if (done) done.textContent = `R$ ${sum.toLocaleString('pt-BR')}`;
       if (bar) bar.style.transform = `scaleX(${sum / total})`;
+    };
+
+    desk.addEventListener('click', (event) => {
+      const order = (event.target as Element)
+        .closest('button')
+        ?.closest<HTMLElement>('[data-order]');
+      if (!order) return;
+      touched = true;
+      setStep(order, (Number(order.dataset['step']) + 1) % labels.length);
+    });
+
+    // A rolagem conclui os pedidos em sequência, até a pessoa assumir o controle.
+    desk.addEventListener('vyra:progress', (event) => {
+      if (touched) return;
+      const progress = (event as CustomEvent<number>).detail;
+      orders.forEach((order, index) => {
+        const first = start[index] ?? 0;
+        const steps = Math.floor(clamp(progress * 5 - index) * (2 - first) + 0.001);
+        setStep(order, first + steps);
+      });
     });
   });
 </script>
