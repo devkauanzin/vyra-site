@@ -1,0 +1,613 @@
+---
+import { getImage } from 'astro:assets';
+import architecture from '@/assets/arquitetura.png';
+import Button from '@/components/ui/Button.astro';
+import Mark from '@/components/ui/Mark.astro';
+import { site } from '@/config/site';
+
+const widths = [900, 1440, 2172];
+const photo = await getImage({ src: architecture, widths, format: 'avif', quality: 62 });
+const fallback = await getImage({ src: architecture, width: 1440, format: 'webp', quality: 76 });
+---
+
+{/*
+    Abertura contínua: o símbolo gira para a frente, abre as quatro peças e, entre elas,
+    um site cresce até ocupar a tela. Sem movimento, vira um hero seguido do site pronto.
+  */}
+<section class="opening" id="inicio" data-opening>
+  <div class="stage" data-stage>
+    <div class="hero" data-hide-whatsapp>
+      <div class="object" aria-hidden="true">
+        <Mark class="object-fallback" />
+        <canvas data-mark-canvas></canvas>
+      </div>
+
+      <div class="copy" data-hero-copy>
+        <h1 class="headline" data-intro data-headline>
+          <span class="before">Não criamos apenas sites.</span>
+          <span>Criamos experiências digitais.</span>
+        </h1>
+        <div class="row">
+          <p class="lead" data-intro data-intro-item>
+            Transformamos ideias em experiências digitais que posicionam marcas, conquistam clientes
+            e impulsionam negócios.
+          </p>
+          <div class="ctas" data-intro data-intro-item>
+            <Button href="#projetos">Conheça nossos projetos</Button>
+            <Button href={site.whatsapp} variant="outline">
+              Vamos conversar
+            </Button>
+          </div>
+        </div>
+      </div>
+      <p class="signature" data-intro data-signature>
+        VYRA DIGITAL EXPERIENCE STUDIO
+      </p>
+    </div>
+
+    <div class="scene">
+      <div class="window" data-window>
+        <div class="chrome" data-chrome aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <span>suamarca.com.br</span>
+        </div>
+        <picture class="photo" data-photo>
+          <source type="image/avif" srcset={photo.srcSet.attribute} sizes="max(100vw, 300svh)" />
+          <img
+            src={fallback.src}
+            alt="Fachada de um edifício de concreto contra o céu, em preto e branco"
+            width="2172"
+            height="724"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div class="wire" data-wire aria-hidden="true">
+          <svg preserveAspectRatio="none" viewBox="0 0 100 100">
+            <path d="M0 0 100 100M100 0 0 100"></path>
+          </svg>
+        </div>
+        <div class="site">
+          <div class="site-nav" aria-hidden="true">
+            <b class="block" data-block>
+              Sua marca
+            </b>
+            <span>
+              <i class="block" data-block>
+                Sobre
+              </i>
+              <i class="block" data-block>
+                Serviços
+              </i>
+              <i class="block" data-block>
+                Contato
+              </i>
+            </span>
+          </div>
+          <h2 class="site-title">
+            <span class="block" data-block>
+              Sua marca,
+            </span>
+            <span class="block" data-block>
+              em tela cheia.
+            </span>
+          </h2>
+        </div>
+      </div>
+      <div class="captions" aria-hidden="true">
+        <p data-caption>Primeiro, a estrutura.</p>
+        <p data-caption>Depois, a forma.</p>
+        <p data-caption>Por fim, a experiência.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding: 110px var(--gutter) clamp(26px, 4vh, 44px);
+    overflow: hidden;
+  }
+
+  .object,
+  .object canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Sem WebGL, o símbolo plano ocupa o mesmo lugar. */
+  .object :global(.object-fallback) {
+    position: absolute;
+    top: 50%;
+    left: 74%;
+    height: 78%;
+    color: var(--surface);
+    transform: translate(-50%, -50%);
+  }
+
+  .object.live :global(.object-fallback) {
+    display: none;
+  }
+
+  .copy {
+    position: relative;
+  }
+
+  .headline {
+    font-size: clamp(2.75rem, min(9vw, 15.4svh), 9.5rem);
+    font-stretch: 108%;
+    font-weight: 570;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+
+  .headline > span {
+    display: block;
+    max-width: 11.5em;
+  }
+
+  .headline .before {
+    max-width: none;
+    margin-bottom: 0.28em;
+    color: var(--muted);
+    font-size: 0.42em;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 64px;
+    margin-top: clamp(28px, 4.4vh, 48px);
+  }
+
+  .row .lead {
+    max-width: 29em;
+    color: var(--text);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (width >= 900px) {
+    .ctas {
+      flex: none;
+      flex-wrap: nowrap;
+    }
+  }
+
+  .signature {
+    position: relative;
+    margin-top: clamp(28px, 5vh, 56px);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-stretch: 116%;
+    font-weight: 520;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Janela ---------- */
+  .scene {
+    padding: 0 var(--gutter);
+  }
+
+  .window {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+    background: #d4d4d6;
+    color: #000;
+    container-type: inline-size;
+  }
+
+  .chrome {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6cqw;
+    height: 4.4cqw;
+    padding: 0 1.8cqw;
+    background: #f4f4f5;
+    color: #5c5c61;
+    font-size: 1.5cqw;
+  }
+
+  .chrome i {
+    width: 1.1cqw;
+    height: 1.1cqw;
+    border-radius: 50%;
+    background: #c4c4c8;
+  }
+
+  .chrome span {
+    margin: 0 auto;
+    padding-right: 4cqw;
+  }
+
+  .photo,
+  .wire,
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo img {
+    object-fit: cover;
+    object-position: 36% 50%;
+  }
+
+  .wire {
+    opacity: 0;
+    background: #e9e9eb;
+  }
+
+  .wire svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #c9c9cd;
+  }
+
+  .wire path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .site {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7.4cqw 5cqw 4.4cqw;
+  }
+
+  .site-nav,
+  .site-nav > span {
+    display: flex;
+    gap: 2.6cqw;
+  }
+
+  .site-nav {
+    gap: 5cqw;
+  }
+
+  .site-nav {
+    font-size: max(1.5cqw, 11px);
+    line-height: 1.3;
+  }
+
+  .site-nav i {
+    font-style: normal;
+  }
+
+  .site-title {
+    font-size: 9cqw;
+    font-stretch: 108%;
+    font-weight: 570;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  /* Cada bloco nasce como um retângulo cinza e revela o conteúdo final. */
+  .block {
+    position: relative;
+    width: fit-content;
+  }
+
+  .site-title .block {
+    display: block;
+    padding-bottom: 0.08em;
+  }
+
+  .site-title .block + .block {
+    margin-top: 0.02em;
+  }
+
+  .block::after {
+    content: '';
+    position: absolute;
+    inset: 6% -0.06em 6% 0;
+    border-radius: 0.14em;
+    background: #aeaeb3;
+    transform: scaleX(var(--cover, 0));
+    transform-origin: right;
+  }
+
+  .captions {
+    display: none;
+  }
+
+  /* ---------- Com movimento: tudo acontece no mesmo palco ---------- */
+  :global(.motion) .opening {
+    height: 520svh;
+  }
+
+  :global(.motion) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  :global(.motion) .hero {
+    height: 100%;
+    min-height: 0;
+  }
+
+  :global(.motion) .scene {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  :global(.motion) .window {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    visibility: hidden;
+    border-radius: calc(var(--radius, 0px) / var(--scale, 1));
+    will-change: transform;
+  }
+
+  :global(.motion) .captions {
+    display: block;
+  }
+
+  .captions p {
+    position: absolute;
+    bottom: clamp(28px, 6vh, 64px);
+    left: var(--gutter);
+    font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    opacity: 0;
+  }
+
+  @media (width < 900px) {
+    .hero {
+      padding-top: 84px;
+    }
+
+    .headline {
+      font-size: clamp(2.5rem, min(13.4vw, 8.2svh), 6rem);
+    }
+
+    .headline .before {
+      font-size: 0.5em;
+    }
+
+    .row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .object :global(.object-fallback) {
+      top: 27%;
+      left: 58%;
+      height: 38%;
+    }
+
+    .captions p {
+      right: var(--gutter);
+      text-align: center;
+    }
+
+    :global(.motion) .opening {
+      height: 420svh;
+    }
+  }
+
+  @media (width < 600px) {
+    .ctas {
+      width: 100%;
+    }
+
+    .ctas :global(.button) {
+      flex: 1 1 100%;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 0.75rem;
+    }
+  }
+
+  /* Janela em pé (celular): as medidas internas acompanham o formato. */
+  @media (orientation: portrait) {
+    :global(.motion) .site {
+      justify-content: flex-start;
+      gap: 9cqw;
+      padding: 26cqw 7cqw;
+    }
+
+    :global(.motion) .photo img {
+      object-position: 53% 50%;
+    }
+
+    :global(.motion) .chrome {
+      height: 11cqw;
+      padding: 0 5cqw;
+      gap: 2cqw;
+      font-size: 4cqw;
+    }
+
+    :global(.motion) .site-nav {
+      font-size: 3.6cqw;
+    }
+
+    :global(.motion) .chrome i {
+      width: 2.6cqw;
+      height: 2.6cqw;
+    }
+
+    :global(.motion) .site-title {
+      font-size: 13.2cqw;
+    }
+  }
+</style>
+
+<script>
+  import { createMarkScene, type MarkState } from '@/lib/mark-scene';
+  import { gsap, motionEnabled, SplitText } from '@/lib/motion';
+
+  const opening = document.querySelector<HTMLElement>('[data-opening]');
+  const canvas = opening?.querySelector<HTMLCanvasElement>('[data-mark-canvas]');
+
+  if (opening && canvas) {
+    // A posição final vem de três camadas somadas: rolagem, entrada e ponteiro.
+    const scroll = { travel: 0, open: 0 };
+    const intro = { turn: motionEnabled ? 1 : 0, exposure: motionEnabled ? 0 : 1 };
+    const pointer = { x: 0, y: 0 };
+    const state: MarkState = {
+      x: 0,
+      y: 0,
+      size: 1,
+      splitX: 0,
+      splitY: 0,
+      rotateX: 0,
+      rotateY: 0,
+      lightX: 0,
+      lightY: 0,
+      exposure: 1,
+    };
+    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    const update = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const mobile = width < 900;
+      const start = mobile
+        ? { x: width * 0.13, y: height * -0.255, size: Math.min(height * 0.172, width * 0.44) }
+        : { x: width * 0.24, y: height * -0.03, size: height * 0.42 };
+      const endSize = Math.min(width, height) * 0.2;
+      const travel = scroll.travel;
+      const still = 1 - travel;
+
+      state.x = mix(start.x, 0, travel);
+      state.y = mix(start.y, 0, travel);
+      state.size = mix(start.size, endSize, travel);
+      state.rotateY = still * (-0.5 + pointer.x * 0.22) + intro.turn * 1.5;
+      state.rotateX = still * (0.2 + pointer.y * 0.14) - intro.turn * 0.35;
+      state.lightX = mix(-0.35, 0, travel) + pointer.x * 0.9;
+      state.lightY = mix(0.1, 0.5, travel) - pointer.y * 0.8;
+      state.exposure = intro.exposure;
+
+      // As peças ficam sempre encostadas na borda da janela que cresce.
+      const gap = scroll.open > 0 ? 18 * Math.min(1, scroll.open * 12) : 0;
+      state.splitX = Math.max(0, (scroll.open * width) / 2 + gap - 0.163 * state.size);
+      state.splitY = Math.max(0, (scroll.open * height) / 2 + gap - 0.138 * state.size);
+      scene?.invalidate();
+    };
+
+    const scene = createMarkScene(canvas, state);
+    if (scene) canvas.parentElement?.classList.add('live');
+    new ResizeObserver(update).observe(canvas);
+    update();
+
+    if (motionEnabled) {
+      const $ = <T extends Element = HTMLElement>(selector: string) =>
+        opening.querySelector<T>(selector) as T;
+      const windowElement = $('[data-window]');
+      const captions = gsap.utils.toArray<HTMLElement>('[data-caption]', opening);
+      const blocks = gsap.utils.toArray<HTMLElement>('[data-block]', opening);
+
+      // ---------- Entrada ----------
+      document.fonts.ready.then(() => {
+        const split = SplitText.create('[data-headline] > span', {
+          type: 'words',
+          mask: 'words',
+          aria: 'none',
+        });
+        document.documentElement.classList.add('ready');
+        gsap
+          .timeline({ defaults: { ease: 'expo.out' }, onComplete: () => split.revert() })
+          .to(intro, { exposure: 1, duration: 1.6, ease: 'power2.out', onUpdate: update }, 0)
+          .to(intro, { turn: 0, duration: 2.6, onUpdate: update }, 0)
+          .from(split.words, { yPercent: 110, duration: 1.3, stagger: 0.07 }, 0.35)
+          .from('[data-intro-item]', { y: 28, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.95)
+          .from('[data-signature]', { autoAlpha: 0, duration: 1.2 }, 1.3);
+      });
+
+      // ---------- Rolagem ----------
+      const applyWindow = () => {
+        const scale = Math.max(scroll.open, 0.001);
+        windowElement.style.visibility = scroll.open > 0.002 ? 'visible' : 'hidden';
+        windowElement.style.transform = `scale(${scale})`;
+        windowElement.style.setProperty('--scale', String(scale));
+        windowElement.style.setProperty('--radius', `${Math.min(18, (1 - scale) * 90)}px`);
+        update();
+      };
+
+      const timeline = gsap.timeline({
+        defaults: { ease: 'none' },
+        onUpdate: applyWindow,
+        scrollTrigger: { trigger: opening, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+      });
+
+      timeline
+        // O texto sai em profundidades diferentes enquanto o símbolo vem para o centro.
+        .to('[data-headline]', { y: () => -innerHeight * 0.42, duration: 18 }, 0)
+        .to('.row', { y: () => -innerHeight * 0.26, duration: 18 }, 0)
+        .to('[data-hero-copy]', { autoAlpha: 0, duration: 9 }, 5)
+        .to('[data-signature]', { opacity: 0, duration: 5 }, 0)
+        .to(scroll, { travel: 1, duration: 20, ease: 'power2.inOut' }, 0)
+        // As peças se abrem e a janela nasce no vão.
+        .to(scroll, { open: 0.5, duration: 18, ease: 'power2.inOut' }, 20)
+        .to(captions[0] ?? {}, { opacity: 1, duration: 3 }, 27)
+        // O rascunho vira site, bloco por bloco.
+        .to(captions[0] ?? {}, { opacity: 0, duration: 2 }, 42)
+        .to(captions[1] ?? {}, { opacity: 1, duration: 3 }, 44)
+        .fromTo(
+          blocks,
+          { '--cover': 1 },
+          { '--cover': 0, duration: 7, stagger: 1.4, ease: 'power2.inOut' },
+          42,
+        )
+        .fromTo(
+          '[data-wire]',
+          { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' },
+          { clipPath: 'inset(0% 0% 100% 0%)', duration: 14, ease: 'power2.inOut' },
+          45,
+        )
+        .fromTo('[data-photo]', { scale: 1.25 }, { scale: 1, duration: 44, ease: 'power1.out' }, 45)
+        .to(captions[1] ?? {}, { opacity: 0, duration: 2 }, 60)
+        .to(captions[2] ?? {}, { opacity: 1, duration: 3 }, 62)
+        // E o site pronto ocupa a tela.
+        .to(scroll, { open: 1, duration: 22, ease: 'power2.inOut' }, 66)
+        .to(captions[2] ?? {}, { opacity: 0, duration: 3 }, 68)
+        .to('[data-chrome]', { yPercent: -100, duration: 5, ease: 'power2.in' }, 82)
+        .to({}, { duration: 10 }, 90);
+
+      // ---------- Ponteiro: a luz e o giro acompanham o cursor ----------
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const x = gsap.quickTo(pointer, 'x', { duration: 1.1, ease: 'power3', onUpdate: update });
+        const y = gsap.quickTo(pointer, 'y', { duration: 1.1, ease: 'power3', onUpdate: update });
+        opening.addEventListener('pointermove', (event) => {
+          x((event.clientX / innerWidth) * 2 - 1);
+          y((event.clientY / innerHeight) * 2 - 1);
+        });
+      }
+    }
+  }
+</script>

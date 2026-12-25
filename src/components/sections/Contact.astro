@@ -1,0 +1,175 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Mark from '@/components/ui/Mark.astro';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { site } from '@/config/site';
+---
+
+{/* As quatro peças do símbolo se fecham em volta do convite: a tela inteira vira o logo. */}
+<section class="contact inverse" id="contato" data-contact data-hide-whatsapp>
+  <div class="pieces" aria-hidden="true">
+    <Mark class="p top" />
+    <Mark class="p bottom" />
+    <Mark class="p left" />
+    <Mark class="p right" />
+  </div>
+  <div class="content">
+    <h2 class="display" data-reveal>
+      Seu próximo grande projeto começa aqui.
+    </h2>
+    <p class="lead">Vamos transformar sua ideia em uma experiência digital extraordinária.</p>
+    <div class="action" data-action>
+      <Button href={site.whatsapp}>
+        <WhatsAppIcon /> Falar com a VYRA
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    margin: var(--section) clamp(8px, 1.6vw, 24px) 0;
+    padding: 230px var(--gutter);
+    border-radius: clamp(24px, 3vw, 44px);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+
+  .display {
+    max-width: 9.5em;
+    font-size: clamp(2.6rem, 6.2vw, 6rem);
+  }
+
+  .lead {
+    margin-top: 28px;
+  }
+
+  .action {
+    margin-top: 40px;
+  }
+
+  .action :global(.button) {
+    min-height: 64px;
+    padding: 0 34px;
+    font-size: 1.125rem;
+  }
+
+  /* Cada cópia do símbolo mostra só uma peça, recortada e posicionada na borda. */
+  .pieces :global(.p) {
+    position: absolute;
+    height: calc(var(--piece) * 2.327);
+    width: auto;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .pieces {
+    --piece: clamp(150px, 19vw, 290px);
+  }
+
+  .pieces :global(.p > *) {
+    display: none;
+  }
+
+  .pieces :global(.top [data-piece='top']),
+  .pieces :global(.bottom [data-piece='bottom']),
+  .pieces :global(.left [data-piece='left']),
+  .pieces :global(.right [data-piece='right']) {
+    display: block;
+  }
+
+  .pieces :global(.top) {
+    top: calc(var(--piece) * -0.42);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .pieces :global(.bottom) {
+    bottom: calc(var(--piece) * -0.42);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .pieces :global(.left) {
+    top: 50%;
+    left: calc(var(--piece) * -0.37);
+    translate: 0 -50%;
+  }
+
+  .pieces :global(.right) {
+    top: 50%;
+    right: calc(var(--piece) * -0.37);
+    translate: 0 -50%;
+  }
+
+  @media (width < 900px) {
+    .contact {
+      min-height: 0;
+      padding: 190px 20px;
+    }
+
+    .pieces {
+      --piece: 168px;
+    }
+
+    /* No celular as setas ladeiam o botão, fora do caminho do texto. */
+    .pieces :global(.left),
+    .pieces :global(.right) {
+      top: auto;
+      bottom: calc(222px - var(--piece) * 1.1635);
+      translate: none;
+    }
+
+    .pieces :global(.left) {
+      left: calc(var(--piece) * -0.64);
+    }
+
+    .pieces :global(.right) {
+      right: calc(var(--piece) * -0.64);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, motionEnabled } from '@/lib/motion';
+
+  const contact = document.querySelector<HTMLElement>('[data-contact]');
+
+  if (contact && motionEnabled) {
+    gsap
+      .timeline({
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: { trigger: contact, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 },
+      })
+      .from('.pieces .left', { xPercent: -70 }, 0)
+      .from('.pieces .right', { xPercent: 70 }, 0)
+      .from('.pieces .top', { yPercent: -50 }, 0)
+      .from('.pieces .bottom', { yPercent: 50 }, 0);
+
+    // Botão magnético, só com mouse.
+    const action = contact.querySelector<HTMLElement>('[data-action]');
+    if (action && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const x = gsap.quickTo(action, 'x', { duration: 0.6, ease: 'power3' });
+      const y = gsap.quickTo(action, 'y', { duration: 0.6, ease: 'power3' });
+      action.addEventListener('pointermove', (event) => {
+        const box = action.getBoundingClientRect();
+        x((event.clientX - box.left - box.width / 2) * 0.22);
+        y((event.clientY - box.top - box.height / 2) * 0.3);
+      });
+      action.addEventListener('pointerleave', () => {
+        x(0);
+        y(0);
+      });
+    }
+  }
+</script>

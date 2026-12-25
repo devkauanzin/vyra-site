@@ -1,26 +1,60 @@
-# VYRA — Digital Experiences
+# VYRA Agência
 
-Site institucional estático da VYRA. O projeto usa HTML, CSS e JavaScript puro; não precisa de instalação, compilação ou dependências para publicação.
+Site institucional da VYRA Agência: sites, landing pages e sistemas personalizados.
 
-## Publicar no GitHub Pages pela interface
+## Stack
 
-1. No GitHub, crie um repositório novo. Escolha um nome, como `vyra-site`, e deixe-o **Público**.
-2. Não selecione as opções para adicionar README, `.gitignore` ou licença: esses arquivos já estão neste projeto.
-3. Abra o repositório e escolha **Add file → Upload files**.
-4. Envie os itens do projeto mantendo esta estrutura na raiz do repositório:
+- **Astro** com saída 100% estática e **TypeScript** no modo mais rigoroso
+- **GSAP** (ScrollTrigger e SplitText) para animações ligadas à rolagem e **Lenis** para rolagem suave
+- **WebGL** sem biblioteca para o símbolo 3D
+- **ESLint** (com regras de acessibilidade), **Prettier** e **GitHub Actions**
 
-   ```text
-   index.html
-   README.md
-   .gitignore
-   public/
-   src/
-   ```
+## Como rodar
 
-   Envie os arquivos de dentro de `public` e `src` junto com as pastas. Não envie a pasta `work` nem `outputs`.
-5. No campo de mensagem do envio, use algo como `Publica o site VYRA` e clique em **Commit changes**.
-6. No repositório, abra **Settings → Pages**.
-7. Em **Build and deployment**, selecione **Deploy from a branch**. Escolha a branch `main` e a pasta `/(root)`, depois clique em **Save**.
-8. Aguarde a publicação. O endereço do site aparecerá na própria página **Settings → Pages**.
+Requer Node.js 22.23.4 ou mais novo.
 
-O site não tem etapa de build. Fontes do Google Fonts são carregadas externamente; o restante dos arquivos do site fica no próprio repositório.
+```bash
+npm ci
+npm run dev
+```
+
+| Comando           | O que faz                                |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Servidor local                           |
+| `npm run build`   | Gera o site em `dist/`                   |
+| `npm run preview` | Abre localmente o que foi gerado         |
+| `npm run format`  | Formata o código                         |
+| `npm run check`   | Formatação, lint, tipos e build (CI usa) |
+
+## Estrutura
+
+```text
+src/
+  assets/       Imagens otimizadas no build
+  components/
+    ui/         Peças pequenas (símbolo, botão, ícone)
+    layout/     Header, rodapé e WhatsApp flutuante
+    sections/   Seções da página, na ordem em que aparecem
+    mockups/    Representações do VYRA Studio e sistema de exemplo
+  config/       Contatos, títulos e navegação
+  lib/          Símbolo 3D, animação e tema
+  styles/       Cores dos dois temas e base
+public/         Favicon e imagem de compartilhamento
+```
+
+## Configuração
+
+Copie `.env.example` para `.env`. Na hospedagem, cadastre as mesmas variáveis.
+
+| Variável                 | Para que serve                                              |
+| ------------------------ | ----------------------------------------------------------- |
+| `PUBLIC_SITE_URL`        | Domínio final. Gera canonical, sitemap e a imagem dos links |
+| `PUBLIC_VYRA_STUDIO_URL` | Endereço público do VYRA Studio, usado em Conheça o projeto |
+
+Telefone, mensagem do WhatsApp, título e descrição ficam em `src/config/site.ts`.
+
+## Publicação
+
+Comando de build: `npm run build`. Diretório de saída: `dist`.
+
+O site precisa de build. O GitHub Pages no modo "Deploy from a branch" não faz esse passo.

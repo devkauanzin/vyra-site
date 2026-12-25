@@ -1,0 +1,610 @@
+---
+import ServiceDesk from '@/components/mockups/ServiceDesk.astro';
+---
+
+<section class="services" id="servicos">
+  <div class="wrap intro">
+    <h2 class="display" data-reveal>
+      O que a VYRA faz pelo seu negócio.
+    </h2>
+  </div>
+
+  <div class="stack">
+    <article class="panel landing" data-panel>
+      <div class="inner">
+        <div class="text">
+          <span class="number">01</span>
+          <h3>Landing Pages</h3>
+          <p>Páginas estratégicas desenvolvidas para transformar visitantes em clientes.</p>
+        </div>
+        <div class="page-view" data-page-view aria-hidden="true">
+          <div class="page" data-page>
+            <b class="p-hero"></b>
+            <i style="width:82%"></i>
+            <i style="width:64%"></i>
+            <span class="p-row">
+              <b></b>
+              <b></b>
+            </span>
+            <i style="width:90%"></i>
+            <i style="width:76%"></i>
+            <i style="width:48%"></i>
+            <b class="p-photo"></b>
+            <i style="width:70%"></i>
+            <i style="width:88%"></i>
+            <span class="p-cta" data-page-cta>
+              Quero começar
+            </span>
+          </div>
+          <svg class="pointer" data-page-pointer viewBox="0 0 24 24" width="34" height="34">
+            <path
+              d="M5 3l14 8.5-6.2 1.4L9.6 19z"
+              fill="var(--text)"
+              stroke="var(--bg)"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel institutional" data-panel>
+      <div class="inner">
+        <div class="text">
+          <span class="number">02</span>
+          <h3>Websites Institucionais</h3>
+          <p>Sites profissionais que posicionam marcas e fortalecem sua presença digital.</p>
+        </div>
+        <div class="deck" data-deck aria-hidden="true">
+          <div class="sheet s1" data-sheet>
+            <span class="s-bar">
+              <b>Contato</b>
+            </span>
+            <span class="s-form">
+              <i></i>
+              <i></i>
+              <i class="tall"></i>
+            </span>
+          </div>
+          <div class="sheet s2" data-sheet>
+            <span class="s-bar">
+              <b>Serviços</b>
+            </span>
+            <span class="s-grid">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+          </div>
+          <div class="sheet s3" data-sheet>
+            <span class="s-bar">
+              <b>Sobre</b>
+            </span>
+            <span class="s-split">
+              <i></i>
+              <span>
+                <u></u>
+                <u></u>
+                <u></u>
+              </span>
+            </span>
+          </div>
+          <div class="sheet s4" data-sheet>
+            <span class="s-bar">
+              <b>Início</b>
+            </span>
+            <span class="s-home">
+              <strong>Quem somos fica claro no primeiro segundo.</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel systems" data-panel>
+      <div class="inner">
+        <div class="widget">
+          <ServiceDesk />
+        </div>
+        <div class="text">
+          <span class="number">03</span>
+          <h3>Sistemas Personalizados</h3>
+          <p>
+            Plataformas e aplicações web desenvolvidas para resolver problemas reais de negócios.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel experiences inverse" data-panel data-field-area>
+      <canvas class="field" data-field aria-hidden="true"></canvas>
+      <div class="inner">
+        <div class="text">
+          <span class="number">04</span>
+          <h3>Experiências Digitais</h3>
+          <p>Projetos sob medida que unem design, tecnologia e estratégia.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding: var(--section) 0 clamp(16px, 2vw, 28px);
+  }
+
+  .intro .display {
+    max-width: 10.5em;
+  }
+
+  .stack {
+    display: grid;
+    gap: clamp(14px, 2vw, 28px);
+    margin: clamp(56px, 8vw, 112px) clamp(8px, 1.6vw, 24px) 0;
+  }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(24px, 3vw, 44px);
+    background: var(--surface);
+    transform-origin: 50% 0;
+  }
+
+  /* Escurece o painel que ficou para trás, sem deixá-lo transparente. */
+  .panel::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: var(--bg);
+    opacity: var(--dim, 0);
+    pointer-events: none;
+  }
+
+  .institutional {
+    background: var(--surface-2);
+  }
+
+  .experiences {
+    background: var(--bg);
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    width: min(100% - var(--gutter) * 2, var(--wide));
+    margin-inline: auto;
+  }
+
+  .number {
+    display: block;
+    margin-bottom: 0.9em;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  h3 {
+    font-size: clamp(2.25rem, 5vw, 4.75rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .text p {
+    max-width: 23em;
+    margin-top: 1.3em;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+    line-height: 1.45;
+  }
+
+  /* 01: a página corre até o botão */
+  .page-view {
+    position: relative;
+    align-self: end;
+    width: min(100%, 440px);
+    height: min(72svh, 660px);
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .page {
+    display: grid;
+    gap: 14px;
+    padding: 26px 26px 120px;
+  }
+
+  /* Sem movimento, a página já aparece rolada até o botão. */
+  :global(:root:not(.motion)) .page {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .page i,
+  .page b {
+    display: block;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--surface-2);
+  }
+
+  .page .p-hero {
+    height: 220px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  }
+
+  .page .p-photo {
+    height: 180px;
+    margin: 14px 0;
+    border-radius: 16px;
+  }
+
+  .p-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .page .p-row b {
+    height: 130px;
+    border-radius: 16px;
+  }
+
+  .p-cta {
+    display: grid;
+    place-items: center;
+    height: 60px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: var(--solid);
+    color: var(--on-solid);
+    font-size: 1.125rem;
+    font-weight: 580;
+  }
+
+  .pointer {
+    position: absolute;
+    right: 72px;
+    bottom: 96px;
+  }
+
+  /* 02: páginas em camadas */
+  .deck {
+    position: relative;
+    height: min(44svh, 430px);
+    margin-top: 40px;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+  }
+
+  .sheet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(64%, 760px);
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--bg);
+    box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 35%);
+    overflow: hidden;
+    transform: translate(-50%, calc(var(--n) * 58px)) scale(calc(0.8 + var(--n) * 0.066));
+    transition: translate 0.6s var(--ease);
+  }
+
+  .s1 {
+    --n: 0;
+  }
+
+  .s2 {
+    --n: 1;
+  }
+
+  .s3 {
+    --n: 2;
+  }
+
+  .s4 {
+    --n: 3;
+  }
+
+  .s-bar {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .s-bar b {
+    font-weight: 560;
+  }
+
+  .sheet > span:not(.s-bar) {
+    display: grid;
+    gap: 14px;
+    padding: 24px;
+  }
+
+  .s-home strong {
+    max-width: 11em;
+    font-size: clamp(1.25rem, 3.2vw, 2.75rem);
+    font-stretch: 108%;
+    font-weight: 570;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+
+  .sheet i {
+    height: 40px;
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+
+  /* 03 e 04 */
+  .field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .experiences .inner {
+    pointer-events: none;
+  }
+
+  .experiences h3 {
+    font-size: clamp(2.75rem, 9.6vw, 9.25rem);
+    line-height: 0.92;
+  }
+
+  .experiences .text p {
+    color: var(--text);
+  }
+
+  @media (width >= 900px) {
+    .panel {
+      display: grid;
+      min-height: min(calc(100svh - 118px), 820px);
+    }
+
+    :global(.motion) .panel {
+      position: sticky;
+      top: 92px;
+    }
+
+    .landing .inner {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 48px;
+    }
+
+    .landing .text,
+    .systems .text {
+      align-self: center;
+    }
+
+    .institutional .inner {
+      grid-template-rows: auto 1fr;
+      padding-top: clamp(40px, 7vh, 72px);
+    }
+
+    .institutional .text {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      column-gap: 48px;
+      align-items: end;
+    }
+
+    .institutional .number {
+      grid-column: 1 / -1;
+    }
+
+    .systems .inner {
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(48px, 7vw, 112px);
+      align-items: center;
+    }
+
+    .experiences .inner {
+      align-items: end;
+      padding-bottom: clamp(40px, 7vh, 72px);
+    }
+  }
+
+  @media (width < 900px) {
+    .inner {
+      padding-top: 36px;
+    }
+
+    .page-view {
+      height: 420px;
+      margin-top: 40px;
+    }
+
+    .deck {
+      height: 270px;
+    }
+
+    .sheet {
+      width: 92%;
+      transform: translate(-50%, calc(var(--n) * 44px)) scale(calc(0.82 + var(--n) * 0.06));
+    }
+
+    .s-bar {
+      height: 42px;
+      padding: 0 16px;
+    }
+
+    .sheet > span:not(.s-bar) {
+      padding: 16px;
+    }
+
+    .systems .text {
+      order: -1;
+    }
+
+    .widget {
+      margin: 36px calc(var(--gutter) * -0.4) 28px;
+    }
+
+    .experiences .inner {
+      align-items: end;
+      min-height: 560px;
+      padding-bottom: 36px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, motionEnabled, ScrollTrigger } from '@/lib/motion';
+
+  if (motionEnabled) {
+    const panels = gsap.utils.toArray<HTMLElement>('[data-panel]');
+    const media = gsap.matchMedia();
+
+    // Desktop: cada painel recua quando o seguinte passa por cima.
+    media.add('(width >= 900px)', () => {
+      panels.forEach((panel, index) => {
+        const next = panels[index + 1];
+        if (!next) return;
+        gsap.to(panel, {
+          scale: 0.92,
+          '--dim': 0.7,
+          ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 92px', scrub: true },
+        });
+      });
+    });
+
+    // 01: a página corre, o cursor chega e aperta o botão.
+    const view = document.querySelector<HTMLElement>('[data-page-view]');
+    const page = document.querySelector<HTMLElement>('[data-page]');
+    if (view && page) {
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: view,
+            start: 'top 85%',
+            end: 'top 12%',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        })
+        .fromTo(
+          page,
+          { y: 0 },
+          { y: () => view.clientHeight - page.scrollHeight, duration: 6, ease: 'power1.inOut' },
+        )
+        .from('[data-page-pointer]', { x: 120, y: 90, opacity: 0, duration: 2 }, 4.4)
+        .to('[data-page-cta], [data-page-pointer]', { scale: 0.94, duration: 0.4 })
+        .to('[data-page-cta], [data-page-pointer]', { scale: 1, duration: 0.5 });
+    }
+
+    // 02: as páginas saem de trás da primeira.
+    gsap.from('[data-sheet]', {
+      y: (index: number) => (3 - index) * 90,
+      rotateX: (index: number) => (3 - index) * -9,
+      transformOrigin: '50% 100%',
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '[data-deck]', start: 'top 95%', end: 'top 42%', scrub: 0.6 },
+    });
+
+    gsap.from('.widget', {
+      y: 90,
+      rotateY: 14,
+      rotateX: 6,
+      transformPerspective: 1400,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '.widget', start: 'top 100%', end: 'top 45%', scrub: 0.6 },
+    });
+  }
+
+  // 04: um campo de barras do logo que se orienta pelo cursor, pelo dedo ou pela rolagem.
+  const area = document.querySelector<HTMLElement>('[data-field-area]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-field]');
+  const context = canvas?.getContext('2d');
+  if (area && canvas && context) {
+    const target = { x: 0.72, y: 0.3, force: 1 };
+    let queued = false;
+
+    const draw = () => {
+      queued = false;
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!width) return;
+      const ratio = Math.min(devicePixelRatio, 2);
+      if (
+        canvas.width !== Math.round(width * ratio) ||
+        canvas.height !== Math.round(height * ratio)
+      ) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.strokeStyle = getComputedStyle(area).color;
+      context.lineCap = 'round';
+
+      const step = width < 900 ? 34 : 46;
+      const cx = target.x * width;
+      const cy = target.y * height;
+      const reach = Math.max(width, height) * 0.62;
+      for (let y = step / 2; y < height; y += step) {
+        for (let x = step / 2; x < width; x += step) {
+          const dx = cx - x;
+          const dy = cy - y;
+          const near = Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+          const angle = Math.atan2(dy, dx);
+          const half = 1 + near * near * step * 0.36;
+          context.globalAlpha = 0.1 + near * near * 0.62;
+          context.lineWidth = 2 + near * near * 5;
+          context.beginPath();
+          context.moveTo(x - Math.cos(angle) * half, y - Math.sin(angle) * half);
+          context.lineTo(x + Math.cos(angle) * half, y + Math.sin(angle) * half);
+          context.stroke();
+        }
+      }
+    };
+    const invalidate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(draw);
+    };
+
+    new ResizeObserver(invalidate).observe(canvas);
+    document.addEventListener('vyra:theme', draw);
+
+    if (motionEnabled) {
+      const options = { duration: 0.9, ease: 'power3', onUpdate: invalidate };
+      const x = gsap.quickTo(target, 'x', options);
+      const y = gsap.quickTo(target, 'y', options);
+      area.addEventListener('pointermove', (event) => {
+        const box = canvas.getBoundingClientRect();
+        x((event.clientX - box.left) / box.width);
+        y((event.clientY - box.top) / box.height);
+      });
+      ScrollTrigger.create({
+        trigger: area,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: ({ progress }) => {
+          x(0.15 + progress * 1.1);
+          y(0.12 + Math.sin(progress * Math.PI) * 0.4);
+        },
+      });
+    }
+  }
+</script>

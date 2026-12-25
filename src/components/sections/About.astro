@@ -1,0 +1,201 @@
+---
+import Mark from '@/components/ui/Mark.astro';
+
+const steps = [
+  { name: 'Entender', text: 'Conhecemos o negócio, o público e o que precisa mudar.' },
+  { name: 'Planejar', text: 'Transformamos essa conversa em estrutura, conteúdo e direção.' },
+  { name: 'Desenhar', text: 'Criamos a interface com a identidade da sua marca.' },
+  { name: 'Construir', text: 'Desenvolvemos, testamos em cada tela e colocamos no ar.' },
+];
+---
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <h2 class="display" data-reveal>
+      Somos movidos por boas ideias e tecnologia.
+    </h2>
+    <p class="statement" data-statement>
+      A VYRA é uma agência que desenvolve soluções digitais sob medida: sites, landing pages e
+      sistemas. Não partimos de um modelo pronto. Partimos do que torna a sua empresa diferente e
+      construímos, com design e código, uma experiência que só poderia ser dela.
+    </p>
+
+    <div class="process" data-process>
+      <div class="mark-side" aria-hidden="true">
+        <Mark class="ghost" />
+        <Mark class="built" />
+      </div>
+      <ol>
+        {steps.map((step) => (
+          <li data-step-item>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-top: var(--section);
+  }
+
+  .display {
+    max-width: 10.5em;
+  }
+
+  .statement {
+    max-width: 24em;
+    margin: clamp(48px, 7vw, 112px) 0 0 auto;
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    font-weight: 480;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+
+  .process {
+    display: grid;
+    gap: 48px;
+    margin-top: clamp(72px, 11vw, 176px);
+  }
+
+  .mark-side {
+    position: relative;
+    width: min(100%, 460px);
+  }
+
+  .mark-side :global(svg) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mark-side :global(.ghost) {
+    color: var(--surface-2);
+  }
+
+  .mark-side :global(.built) {
+    position: absolute;
+    inset: 0;
+  }
+
+  h3 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  li p {
+    max-width: 24em;
+    margin-top: 0.9em;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+    line-height: 1.45;
+  }
+
+  ol {
+    display: grid;
+    gap: 56px;
+  }
+
+  @media (width >= 900px) {
+    .process {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px, 8vw, 128px);
+    }
+
+    :global(.motion) .mark-side {
+      position: sticky;
+      top: calc(50svh - 240px);
+      align-self: start;
+    }
+
+    :global(.motion) ol {
+      gap: 0;
+    }
+
+    :global(.motion) li {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 62svh;
+    }
+  }
+
+  /* No celular o símbolo acompanha a leitura, pequeno, ao lado do texto. */
+  @media (width < 900px) {
+    .process {
+      grid-template-columns: 72px 1fr;
+      gap: 28px;
+    }
+
+    :global(.motion) .mark-side {
+      position: sticky;
+      top: 45svh;
+      align-self: start;
+    }
+
+    :global(.motion) ol {
+      gap: 22svh;
+      padding: 6svh 0;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, motionEnabled, SplitText } from '@/lib/motion';
+
+  if (motionEnabled) {
+    // O texto acende palavra por palavra, no ritmo da rolagem.
+    SplitText.create('[data-statement]', {
+      type: 'words',
+      aria: 'none',
+      autoSplit: true,
+      onSplit: (self) =>
+        gsap.fromTo(
+          self.words,
+          { opacity: 0.16 },
+          {
+            opacity: 1,
+            stagger: 0.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '[data-statement]',
+              start: 'top 82%',
+              end: 'bottom 48%',
+              scrub: 0.4,
+            },
+          },
+        ),
+    });
+
+    // Cada etapa do processo encaixa uma peça do símbolo.
+    const pieces = [
+      { name: 'left', x: -190, y: 0 },
+      { name: 'top', x: 0, y: -190 },
+      { name: 'right', x: 190, y: 0 },
+      { name: 'bottom', x: 0, y: 190 },
+    ];
+    gsap.utils.toArray<HTMLElement>('[data-step-item]').forEach((step, index) => {
+      const piece = pieces[index];
+      if (!piece) return;
+      gsap.from(`.built [data-piece="${piece.name}"]`, {
+        x: piece.x,
+        y: piece.y,
+        opacity: 0,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: step, start: 'top 72%', end: 'top 34%', scrub: 0.5 },
+      });
+      gsap.from(step.children, {
+        opacity: 0.14,
+        ease: 'none',
+        scrollTrigger: { trigger: step, start: 'top 72%', end: 'top 40%', scrub: 0.5 },
+      });
+    });
+  }
+</script>

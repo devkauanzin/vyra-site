@@ -1,0 +1,474 @@
+---
+import StudioDashboard from '@/components/mockups/StudioDashboard.astro';
+import StudioPhone from '@/components/mockups/StudioPhone.astro';
+import Button from '@/components/ui/Button.astro';
+import Mark from '@/components/ui/Mark.astro';
+import { site } from '@/config/site';
+
+const beats = [
+  {
+    title: 'O problema',
+    text: 'Horário combinado por mensagem, agenda no caderno e caixa em outra planilha.',
+  },
+  {
+    title: 'A solução',
+    text: 'Uma plataforma só para agenda, equipe, serviços, clientes e financeiro.',
+  },
+  {
+    title: 'O cliente agenda sozinho',
+    text: 'Escolhe o serviço, o profissional e o horário, direto do celular.',
+  },
+  {
+    title: 'A barbearia vê na hora',
+    text: 'O horário entra na agenda do profissional e no previsto do dia.',
+  },
+];
+
+const features = [
+  {
+    name: 'Agendamento online',
+    text: 'Uma página pública para o cliente marcar o próprio horário.',
+  },
+  { name: 'Gestão de profissionais', text: 'A equipe organizada, com a agenda de cada um.' },
+  { name: 'Controle de serviços', text: 'O que a barbearia oferece, com preço e duração.' },
+  { name: 'Gestão de clientes', text: 'Os dados de quem frequenta a casa em um só lugar.' },
+  { name: 'Painel administrativo', text: 'O dia inteiro da barbearia em uma tela.' },
+  { name: 'Controle financeiro', text: 'O dinheiro acompanhado junto com a agenda.' },
+  { name: 'Interface moderna', text: 'Clara para quem usa entre um atendimento e outro.' },
+  { name: 'Experiência responsiva', text: 'No computador, no tablet e no celular.' },
+];
+---
+
+<section class="studio" id="projetos">
+  <div class="wrap head">
+    <h2 class="display" data-reveal>
+      Da ideia ao produto. Tecnologia que transforma negócios.
+    </h2>
+    <div class="side">
+      <p class="lead">
+        O VYRA Studio nasceu dentro da VYRA para transformar a gestão de barbearias através de uma
+        plataforma digital completa.
+      </p>
+      <Button href={site.studioUrl ?? '#vyra-studio'}>Conheça o projeto</Button>
+    </div>
+  </div>
+
+  <div class="show" id="vyra-studio" data-show>
+    <div class="stage">
+      <ol class="beats">
+        {beats.map((beat) => (
+          <li data-beat>
+            <h3>{beat.title}</h3>
+            <p>{beat.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <figure class="devices">
+        <div class="set" data-set>
+          <div
+            class="laptop"
+            data-laptop
+            role="img"
+            aria-label="Representação do painel do VYRA Studio em um computador: agenda do dia dividida por profissional, com agendamentos, horários livres e valor previsto."
+          >
+            <div class="lid" data-lid>
+              <div class="front">
+                <StudioDashboard />
+              </div>
+              <div class="back">
+                <Mark class="lid-mark" />
+              </div>
+            </div>
+            <div class="base"></div>
+          </div>
+          <div
+            class="handset"
+            data-handset
+            role="img"
+            aria-label="Representação da agenda pública em um celular: o cliente escolhe serviço e horário e recebe a confirmação."
+          >
+            <StudioPhone />
+          </div>
+        </div>
+        <figcaption>Representação visual do produto, com dados fictícios.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap features">
+    <h3>Da agenda ao caixa, no mesmo sistema.</h3>
+    <ul>
+      {features.map((feature) => (
+        <li data-feature>
+          <h4>{feature.name}</h4>
+          <p>{feature.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .studio {
+    padding-top: var(--section);
+  }
+
+  .head .display {
+    max-width: 11.5em;
+  }
+
+  .side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 64px;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  .show {
+    margin-top: clamp(56px, 7vw, 104px);
+    scroll-margin-top: 0;
+  }
+
+  .stage {
+    display: grid;
+    gap: 48px;
+    width: min(100% - var(--gutter) * 2, var(--wide));
+    margin-inline: auto;
+  }
+
+  .beats {
+    display: grid;
+    gap: 32px;
+  }
+
+  .beats h3 {
+    font-size: clamp(2rem, 3.6vw, 3.375rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .beats p {
+    max-width: 22em;
+    margin-top: 0.9em;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.45;
+  }
+
+  figcaption {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .set {
+    position: relative;
+    padding-right: 9%;
+    perspective: 1900px;
+    perspective-origin: 50% 20%;
+  }
+
+  .laptop {
+    transform-style: preserve-3d;
+  }
+
+  .lid {
+    position: relative;
+    aspect-ratio: 16 / 10.2;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+  }
+
+  .front,
+  .back {
+    position: absolute;
+    inset: 0;
+    border-radius: 2.4% / 3.7%;
+    backface-visibility: hidden;
+  }
+
+  .front {
+    padding: 1.5%;
+    background: #050505;
+    box-shadow: inset 0 0 0 1px #5c5c61;
+  }
+
+  .front > :global(*) {
+    border-radius: 1.2% / 1.9%;
+    overflow: hidden;
+  }
+
+  .back {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#3b3b3e, #232325);
+    color: #8a8a90;
+    transform: rotateX(180deg);
+  }
+
+  .back :global(.lid-mark) {
+    width: 9%;
+  }
+
+  .base {
+    position: relative;
+    width: 116%;
+    height: clamp(9px, 1.5vw, 20px);
+    margin-left: -8%;
+    border-radius: 3px 3px 14px 14px / 3px 3px 100% 100%;
+    background: linear-gradient(#b9b9be, #6c6c71 45%, #3b3b3e);
+    box-shadow: 0 40px 70px -10px rgb(0 0 0 / 55%);
+  }
+
+  .base::after {
+    content: '';
+    position: absolute;
+    left: 43%;
+    width: 14%;
+    height: 40%;
+    border-radius: 0 0 8px 8px;
+    background: #77777c;
+  }
+
+  .handset {
+    position: absolute;
+    right: 0;
+    bottom: -7%;
+    width: 24%;
+  }
+
+  /* ---------- Funcionalidades ---------- */
+  .features {
+    padding-top: clamp(72px, 9vw, 144px);
+  }
+
+  .features h3 {
+    max-width: 14em;
+    font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .features ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: clamp(28px, 3.4vw, 52px) clamp(24px, 3vw, 48px);
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  .features h4 {
+    margin: 0 0 6px;
+    font-size: 1.1875rem;
+    font-weight: 580;
+    letter-spacing: -0.02em;
+  }
+
+  .features p {
+    color: var(--muted);
+  }
+
+  /* ---------- Com movimento ---------- */
+  :global(.motion) .show {
+    height: 460svh;
+  }
+
+  :global(.motion) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    align-content: center;
+    padding-top: 76px;
+  }
+
+  :global(.motion) .beats {
+    position: relative;
+  }
+
+  :global(.motion) .beats li + li {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (width >= 900px) {
+    .stage {
+      grid-template-columns: minmax(280px, 0.42fr) 1fr;
+      gap: clamp(32px, 4vw, 72px);
+      align-items: center;
+    }
+
+    .set {
+      max-width: 124svh;
+      margin-inline: auto;
+    }
+  }
+
+  @media (width < 900px) {
+    .handset {
+      right: 2%;
+      bottom: -16%;
+      width: 34%;
+    }
+
+    .set {
+      padding: 0 5%;
+    }
+
+    figcaption {
+      margin-top: 72px;
+    }
+
+    :global(.motion) .show {
+      height: 400svh;
+    }
+
+    :global(.motion) .stage {
+      grid-template-rows: auto 1fr;
+      align-content: stretch;
+      gap: 0;
+      padding: 104px 0 24px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    :global(.motion) .beats {
+      min-height: 190px;
+      margin-inline: var(--gutter);
+    }
+
+    :global(.motion) .devices {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      min-height: 0;
+    }
+
+    :global(.motion) .handset {
+      right: 50%;
+      bottom: auto;
+      top: 50%;
+      width: min(52vw, 25svh);
+      margin-right: calc(min(52vw, 25svh) / -2);
+      translate: 0 -50%;
+    }
+
+    figcaption,
+    :global(.motion) figcaption {
+      padding-inline: 80px;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+    }
+
+    :global(.motion) figcaption {
+      margin-top: 0;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, motionEnabled } from '@/lib/motion';
+
+  const show = document.querySelector<HTMLElement>('[data-show]');
+
+  if (show && motionEnabled) {
+    const media = gsap.matchMedia();
+    media.add({ desktop: '(width >= 900px)', mobile: '(width < 900px)' }, (context) => {
+      const mobile = Boolean(context.conditions?.['mobile']);
+      const beats = gsap.utils.toArray<HTMLElement>('[data-beat]', show);
+      const picks = gsap.utils.toArray<HTMLElement>('[data-pick]', show);
+
+      gsap.set('[data-lid]', { rotateX: -84 });
+      gsap.set('[data-laptop]', { rotateX: 6, y: mobile ? 0 : -40 });
+      gsap.set('[data-handset]', { autoAlpha: 0 });
+      gsap.set('[data-phone-track]', { xPercent: 0, x: 0 });
+      gsap.set(picks, { '--picked': 0 });
+      gsap.set('[data-phone-check]', { strokeDashoffset: 1 });
+      gsap.set(beats.slice(1), { autoAlpha: 0 });
+      gsap.set('[data-new-booking]', { scale: 0.5, autoAlpha: 0 });
+      gsap.set('[data-stat-before]', { visibility: 'visible' });
+      gsap.set('[data-stat-after]', { yPercent: 110 });
+
+      const timeline = gsap.timeline({
+        defaults: { ease: 'power2.inOut' },
+        scrollTrigger: { trigger: show, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+      });
+
+      const swap = (from: number, at: number) => {
+        const [out, into] = [beats[from], beats[from + 1]];
+        if (!out || !into) return;
+        timeline
+          .to(out, { autoAlpha: 0, y: -36, duration: 3 }, at)
+          .fromTo(into, { autoAlpha: 0, y: 44 }, { autoAlpha: 1, y: 0, duration: 4 }, at + 1.6);
+      };
+
+      // O computador abre.
+      timeline
+        .to('[data-lid]', { rotateX: 0, duration: 20 }, 6)
+        .to('[data-laptop]', { rotateX: 0, y: 0, duration: 20 }, 6);
+      swap(0, 12);
+
+      // O celular entra na frente e o cliente agenda.
+      swap(1, 34);
+      timeline
+        .set('[data-handset]', { autoAlpha: 1 }, 35)
+        .to(
+          '[data-laptop]',
+          { scale: mobile ? 1 : 0.94, opacity: mobile ? 0.25 : 1, duration: 9 },
+          35,
+        )
+        .fromTo(
+          '[data-handset]',
+          { y: () => innerHeight, rotateY: -38, rotateZ: 6 },
+          {
+            y: 0,
+            rotateY: mobile ? 0 : -9,
+            rotateZ: 0,
+            scale: mobile ? 1 : 1.12,
+            duration: 10,
+            ease: 'power3.out',
+          },
+          35,
+        )
+        .to(picks[0] ?? {}, { '--picked': 1, duration: 2 }, 47)
+        .to('[data-phone-track]', { xPercent: -100, duration: 4 }, 50)
+        .to(picks[1] ?? {}, { '--picked': 1, duration: 2 }, 56)
+        .to('[data-phone-track]', { xPercent: -200, duration: 4 }, 59)
+        .to('[data-phone-check]', { strokeDashoffset: 0, duration: 3 }, 63);
+
+      // O agendamento aparece no painel.
+      swap(2, 67);
+      timeline
+        .to(
+          '[data-handset]',
+          mobile
+            ? { y: () => innerHeight * 0.6, autoAlpha: 0, duration: 7 }
+            : { scale: 1, rotateY: 0, duration: 7 },
+          68,
+        )
+        .to(
+          '[data-laptop]',
+          mobile
+            ? { opacity: 1, scale: 1.75, xPercent: -2, yPercent: 6, duration: 9 }
+            : { scale: 1, duration: 9 },
+          68,
+        )
+        .to(
+          '[data-new-booking]',
+          { scale: 1, autoAlpha: 1, duration: 5, ease: 'back.out(1.7)' },
+          mobile ? 77 : 74,
+        )
+        .to('[data-stat-before]', { yPercent: -110, duration: 4, stagger: 0.6 }, 78)
+        .to('[data-stat-after]', { yPercent: 0, duration: 4, stagger: 0.6 }, 78)
+        .to({}, { duration: 10 }, 86);
+    });
+  }
+</script>

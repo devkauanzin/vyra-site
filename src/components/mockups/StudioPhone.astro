@@ -1,0 +1,202 @@
+---
+import { newBooking, services } from './data';
+
+const times = ['09:00', '10:00', '11:30', '14:00', '15:30', '16:00'];
+const chosen = `${newBooking.hour}:00`;
+---
+
+<div class="phone">
+  <div class="display-area">
+    <p class="shop">Barbearia Modelo</p>
+    <div class="track" data-phone-track>
+      <div class="step">
+        <p class="ask">Escolha o serviço</p>
+        {services.map((service) => (
+          <div class="option" data-pick={service.name === newBooking.service ? '' : undefined}>
+            <b>{service.name}</b>
+            <span>{service.time}</span>
+            <strong>R$ {service.price}</strong>
+          </div>
+        ))}
+        <p class="next">Continuar</p>
+      </div>
+      <div class="step">
+        <p class="ask">Escolha o horário</p>
+        <div class="pro">
+          <i>D</i>
+          <b>{newBooking.professional}</b>
+        </div>
+        <div class="times">
+          {times.map((time) => (
+            <span data-pick={time === chosen ? '' : undefined}>{time}</span>
+          ))}
+        </div>
+        <p class="next">Confirmar</p>
+      </div>
+      <div class="step done">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24"></circle>
+          <path d="M15 24.5l6.2 6.2L33.5 18.4" data-phone-check pathLength="1"></path>
+        </svg>
+        <p class="ask">Horário marcado</p>
+        <p>
+          {newBooking.service} com {newBooking.professional}
+          <br />
+          Hoje, às {chosen}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    aspect-ratio: 9 / 18.6;
+    padding: 2.6%;
+    border-radius: 13.5% / 6.6%;
+    background: #1b1b1d;
+    box-shadow:
+      inset 0 0 0 1px #4a4a4f,
+      0 50px 90px -30px rgb(0 0 0 / 70%);
+    container-type: inline-size;
+  }
+
+  .display-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 14cqw;
+    border-radius: 11cqw;
+    background: #fff;
+    color: #000;
+    font-size: 5.6cqw;
+    line-height: 1.3;
+    overflow: hidden;
+  }
+
+  .shop {
+    padding: 0 6cqw;
+    color: #5c5c61;
+  }
+
+  .track {
+    display: flex;
+    flex: 1;
+    /* Estado final por padrão: horário confirmado. */
+    transform: translateX(-200%);
+  }
+
+  .step {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    padding: 2.5cqw 6cqw 7cqw;
+  }
+
+  .ask {
+    margin-bottom: 6cqw;
+    font-size: 9cqw;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .option {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-bottom: 3cqw;
+    padding: 4.4cqw;
+    border-radius: 5cqw;
+    background: #f0f0f1;
+  }
+
+  .option b {
+    font-weight: 600;
+  }
+
+  .option span {
+    grid-row: 2;
+    opacity: 0.65;
+  }
+
+  .option strong {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: center;
+    font-weight: 560;
+  }
+
+  .next {
+    margin-top: auto;
+    padding: 5cqw;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font-weight: 580;
+    text-align: center;
+  }
+
+  .pro {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    margin-bottom: 6cqw;
+  }
+
+  .pro i {
+    display: grid;
+    place-items: center;
+    width: 13cqw;
+    height: 13cqw;
+    border-radius: 50%;
+    background: #1b1b1d;
+    color: #fff;
+    font-style: normal;
+  }
+
+  .pro b {
+    font-weight: 600;
+  }
+
+  .times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3cqw;
+  }
+
+  .times span {
+    padding: 4.6cqw 0;
+    border-radius: 4.4cqw;
+    background: #f0f0f1;
+    text-align: center;
+  }
+
+  [data-pick] {
+    background: color-mix(in srgb, #000 calc(var(--picked, 1) * 100%), #f0f0f1) !important;
+    color: color-mix(in srgb, #fff calc(var(--picked, 1) * 100%), #000);
+  }
+
+  .done {
+    justify-content: center;
+    padding-bottom: 34cqw;
+    text-align: center;
+  }
+
+  .done .ask {
+    margin-bottom: 3cqw;
+  }
+
+  .done svg {
+    width: 30cqw;
+    margin: 0 auto 8cqw;
+  }
+
+  .done path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+</style>

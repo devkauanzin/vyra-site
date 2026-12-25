@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import lumina from '@/assets/conceito-lumina.png';
+import nexa from '@/assets/conceito-nexa.png';
+import verde from '@/assets/conceito-verde-real.png';
+
+const concepts = [
+  {
+    name: 'NEXA',
+    text: 'Site institucional para tecnologia',
+    image: nexa,
+    alt: 'Notebook sobre uma rocha escura com o site conceitual da NEXA, em preto e branco',
+  },
+  {
+    name: 'LUMINA',
+    text: 'Página de produto para bem-estar',
+    image: lumina,
+    alt: 'Notebook sobre pedra clara com o site conceitual da LUMINA, em tons de areia',
+  },
+  {
+    name: 'VERDE REAL',
+    text: 'Landing page para sustentabilidade',
+    image: verde,
+    alt: 'Notebook entre folhas com o site conceitual da VERDE REAL, em tons de verde',
+  },
+];
+---
+
+<section class="concepts wrap" aria-labelledby="conceitos">
+  <div class="head">
+    <h2 id="conceitos" data-reveal>
+      Uma marca pede silêncio. Outra pede sol.
+    </h2>
+    <p class="lead">
+      Três estudos nossos para mostrar como o site muda quando a marca muda. As empresas são
+      fictícias.
+    </p>
+  </div>
+  <ul>
+    {concepts.map((concept) => (
+      <li data-concept>
+        <figure>
+          <div class="frame">
+            <Image
+              src={concept.image}
+              alt={concept.alt}
+              widths={[480, 800, 1200]}
+              sizes="(width < 900px) 92vw, 48vw"
+              format="avif"
+              quality={60}
+              data-concept-image
+            />
+          </div>
+          <figcaption>
+            <strong>{concept.name}</strong>
+            <span>{concept.text}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .concepts {
+    padding-top: var(--section);
+  }
+
+  h2 {
+    max-width: 12em;
+    font-size: clamp(2.25rem, 5vw, 4.75rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin-top: clamp(20px, 2.4vw, 32px);
+  }
+
+  ul {
+    display: grid;
+    gap: 48px;
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+
+  .frame {
+    aspect-ratio: 16 / 10;
+    border-radius: clamp(16px, 1.8vw, 26px);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    filter: grayscale(var(--gray, 0));
+    transition: filter 0.9s var(--ease);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 16px;
+  }
+
+  figcaption strong {
+    font-weight: 600;
+  }
+
+  figcaption span {
+    color: var(--muted);
+  }
+
+  /* A cor pertence à marca de cada projeto: aparece quando a pessoa chega perto. */
+  @media (hover: hover) {
+    .frame :global(img) {
+      --gray: 1;
+    }
+
+    li:hover .frame :global(img) {
+      --gray: 0;
+    }
+  }
+
+  @media (width >= 900px) {
+    ul {
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 24px;
+    }
+
+    li:nth-child(1) {
+      grid-column: 1 / 8;
+    }
+
+    li:nth-child(2) {
+      grid-column: 8 / 13;
+      margin-top: 22vw;
+    }
+
+    li:nth-child(3) {
+      grid-column: 2 / 8;
+      margin-top: -5vw;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, motionEnabled } from '@/lib/motion';
+
+  if (motionEnabled) {
+    gsap.utils.toArray<HTMLElement>('[data-concept]').forEach((item) => {
+      gsap.fromTo(
+        item.querySelector('[data-concept-image]'),
+        { yPercent: -10.7, scale: 1.12 },
+        {
+          yPercent: 0,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: true },
+        },
+      );
+    });
+
+    const media = gsap.matchMedia();
+    media.add('(width >= 900px)', () => {
+      gsap.utils.toArray<HTMLElement>('[data-concept]').forEach((item, index) => {
+        const travel = [60, 150, 40][index] ?? 60;
+        gsap.fromTo(
+          item,
+          { y: travel },
+          {
+            y: -travel,
+            ease: 'none',
+            scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: 0.4 },
+          },
+        );
+      });
+    });
+  }
+</script>

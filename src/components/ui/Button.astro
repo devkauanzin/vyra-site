@@ -1,0 +1,71 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'solid' | 'outline';
+}
+
+const { variant = 'solid', class: className, href, ...rest } = Astro.props;
+const external = href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<a href={href} class:list={['button', variant, className]} {...external} {...rest}>
+  <span>
+    <slot />
+  </span>
+</a>
+
+<style>
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 0.5s var(--ease),
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .solid {
+    background: var(--solid);
+    color: var(--on-solid);
+  }
+
+  .outline {
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  @media (hover: hover) {
+    .solid:hover {
+      background: color-mix(in srgb, var(--solid) 84%, var(--on-solid));
+    }
+
+    .outline:hover {
+      border-color: var(--text);
+    }
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+</style>

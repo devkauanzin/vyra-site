@@ -1,0 +1,23 @@
+---
+import Button from '@/components/ui/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página não encontrada | VYRA Agência" indexable={false}>
+  <section class="wrap missing">
+    <h1 class="display">Esta página não existe.</h1>
+    <p class="lead">O endereço pode ter mudado ou ter sido digitado com algum erro.</p>
+    <Button href="/">Voltar ao início</Button>
+  </section>
+</BaseLayout>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 28px;
+    align-content: center;
+    justify-items: start;
+    min-height: 82svh;
+    padding-top: 110px;
+  }
+</style>
